@@ -1,0 +1,252 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #172b45;
+}
+
+
+/* HEADER */
+
+header {
+    height: 55px;
+    background-color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 8px 5%;
+}
+
+header p {
+    font-size: 9px;
+    color: #777;
+}
+
+
+/* HERO */
+
+.hero {
+    height: 375px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(5, 29, 58, 0.90),
+            rgba(5, 29, 58, 0.45),
+            rgba(5, 29, 58, 0.10)
+        ),
+        url("campus.jpg");
+
+    background-size: cover;
+    background-position: center;
+
+    padding: 65px 28%;
+
+    color: white;
+
+    position: relative;
+}
+
+.hero h5 {
+    color: #ffd400;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.hero h1 span {
+    color: #ffd400;
+}
+
+.hero p {
+    font-size: 10px;
+    line-height: 1.6;
+    max-width: 450px;
+}
+
+.hero a {
+    color: white;
+    font-size: 10px;
+    text-decoration: none;
+
+    border-bottom: 1px solid #ffd400;
+    padding-bottom: 4px;
+}
+
+
+/* SMALL IMAGE CARD */
+
+.hero aside {
+    position: absolute;
+
+    right: 5%;
+    bottom: 18px;
+
+    width: 165px;
+    height: 62px;
+
+    background-color: white;
+    color: #222;
+
+    border-radius: 9px;
+
+    padding: 10px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.2);
+}
+
+.hero aside img {
+    width: 42px;
+    height: 38px;
+
+    object-fit: cover;
+
+    float: left;
+    margin-right: 8px;
+
+    border-radius: 3px;
+}
+
+.hero aside b {
+    font-size: 9px;
+}
+
+.hero aside small {
+    display: block;
+
+    font-size: 7px;
+    color: #777;
+
+    margin-top: 4px;
+}
+
+
+/* PORTAL */
+
+#portal {
+    padding: 42px 28%;
+}
+
+#portal h5 {
+    color: #3265a5;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+
+    margin-bottom: 8px;
+}
+
+#portal h2 {
+    font-family: Georgia, serif;
+
+    font-size: 22px;
+
+    margin: 0 0 5px 0;
+}
+
+#portal > p {
+    font-size: 9px;
+    color: #888;
+}
+
+
+/* CARDS */
+
+table {
+    width: 100%;
+
+    border-spacing: 9px;
+
+    margin-top: 20px;
+}
+
+td {
+    width: 25%;
+
+    background-color: white;
+
+    padding: 14px;
+
+    vertical-align: top;
+
+    border-radius: 9px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+td > img {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+
+    margin-bottom: 8px;
+}
+
+td h3 {
+    font-size: 10px;
+    margin: 5px 0;
+}
+
+td p {
+    font-size: 8px;
+
+    color: #777;
+
+    line-height: 1.5;
+
+    height: 35px;
+}
+
+button {
+    width: 100%;
+
+    border: none;
+
+    background-color: #1760c5;
+    color: white;
+
+    padding: 8px;
+
+    border-radius: 5px;
+
+    font-size: 8px;
+}
+
+
+/* FOOTER */
+
+footer {
+    height: 55px;
+
+    background-color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 8px 5%;
+
+    border-top: 1px solid #ddd;
+}
+
+footer p {
+    font-size: 7px;
+    color: #999;
+}
+
