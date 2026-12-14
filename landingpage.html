@@ -1,42 +1,375 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OMSU | Student Safety & Access Control</title>
-  <link rel="stylesheet" href="landingpage.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OMSU Student Safety & Access Control</title>
+
+    <link rel="stylesheet" href="verification.css">
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="landingpage.html" aria-label="OMSU home">
-      <span class="brand-mark">OMSU</span>
-      <span class="brand-copy"><strong>OMSU</strong><small>Student Safety &amp; Access Control</small></span>
-    </a>
-    <a class="top-link" href="login.html">Portal Login <span aria-hidden="true">→</span></a>
-  </header>
-  <main>
+
+    <!-- =========================
+         TOP BAR
+    ========================== -->
+
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="logo">
+                OMSU
+            </div>
+
+            <div class="brand-name">
+                <b>OMSU</b>
+                <small>Student Safety &amp; Access Control</small>
+            </div>
+
+        </div>
+
+
+        <div class="secure-top">
+            <span>♧</span>
+            Secure University Portal
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
     <section class="hero">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow">OCCIDENTAL MINDORO STATE UNIVERSITY</p>
-        <h1>Safer campus access.<br><span>Smarter attendance.</span></h1>
-        <p class="hero-copy">A secure portal for student identity verification, campus access status, and attendance visibility at the Mamburao Campus.</p>
-        <a class="primary-link" href="#portals">Choose your portal <span aria-hidden="true">↓</span></a>
-      </div>
-      <aside class="campus-chip"><strong>Mamburao Campus</strong><small>Occidental Mindoro, Philippines</small></aside>
+
+        <div class="hero-dark"></div>
+
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+
+                <span></span>
+
+                OCCIDENTAL MINDORO STATE UNIVERSITY
+
+            </div>
+
+
+            <h1>
+
+                Safer campus access.<br>
+
+                <strong>
+                    Smarter attendance.
+                </strong>
+
+            </h1>
+
+
+            <p>
+
+                One secure portal for face verification,
+                campus location monitoring, and real-time
+                attendance visibility at the Mamburao Campus.
+
+            </p>
+
+
+            <a href="#portal" class="select-portal">
+
+                Select your portal
+
+                <span>→</span>
+
+            </a>
+
+        </div>
+
+
+
+        <!-- CAMPUS LABEL -->
+
+        <div class="campus-label">
+
+            <div class="pin">
+                ⌖
+            </div>
+
+            <div>
+
+                <b>
+                    Mamburao Campus
+                </b>
+
+                <small>
+                    Occidental Mindoro, Philippines
+                </small>
+
+            </div>
+
+        </div>
+
     </section>
-    <section class="portal-section" id="portals">
-      <div class="section-heading">
-        <div><p class="eyebrow blue">PORTAL ACCESS</p><h2>Welcome to OMSU</h2><p>Select your account role to continue.</p></div>
-        <div class="secure-note"><span aria-hidden="true">✓</span><div><strong>Protected access</strong><small>Use your assigned account credentials.</small></div></div>
-      </div>
-      <div class="portal-grid">
-        <article class="portal-card"><div class="icon student">♙</div><h3>Student</h3><p>View your attendance and campus access status.</p><a class="card-link" href="login.html?role=student">Continue <span>→</span></a></article>
-        <article class="portal-card"><div class="icon parent">♧</div><h3>Parent / Guardian</h3><p>Monitor linked student attendance and safety.</p><a class="card-link" href="login.html?role=parent">Continue <span>→</span></a></article>
-        <article class="portal-card"><div class="icon admin">▣</div><h3>Administrator</h3><p>Manage portal records and system accounts.</p><a class="card-link" href="login.html?role=admin">Continue <span>→</span></a></article>
-      </div>
+
+
+
+    <!-- =========================
+         PORTAL SECTION
+    ========================== -->
+
+    <section class="portal" id="portal">
+
+
+        <div class="portal-head">
+
+
+            <div>
+
+                <div class="label">
+                    PORTAL ACCESS
+                </div>
+
+
+                <h2>
+                    Welcome to OMSU
+                </h2>
+
+
+                <p>
+                    Select your account role to continue
+                    to the secure portal.
+                </p>
+
+            </div>
+
+
+
+            <div class="protected">
+
+                <span>
+                    ♧
+                </span>
+
+
+                <div>
+
+                    <b>
+                        Protected access
+                    </b>
+
+                    <small>
+                        Your session is encrypted and monitored.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================
+             PORTAL CARDS
+        ========================== -->
+
+        <div class="cards">
+
+
+            <!-- STUDENT -->
+
+            <div class="card">
+
+                <div class="card-icon student">
+                    ♙
+                </div>
+
+
+                <h3>
+                    Student
+                </h3>
+
+
+                <p>
+                    Verify your identity, attendance,
+                    and campus status.
+                </p>
+
+
+                <a href="#" class="continue">
+
+                    Continue
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- PARENT -->
+
+            <div class="card">
+
+                <div class="card-icon parent">
+                    ♧
+                </div>
+
+
+                <h3>
+                    Parent / Guardian
+                </h3>
+
+
+                <p>
+                    Monitor your linked child's safety
+                    and attendance.
+                </p>
+
+
+                <a href="#" class="continue">
+
+                    Continue
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- TEACHER -->
+
+            <div class="card">
+
+                <div class="card-icon teacher">
+                    ▣
+                </div>
+
+
+                <h3>
+                    Teacher / Instructor
+                </h3>
+
+
+                <p>
+                    Manage attendance for assigned
+                    classes and sections.
+                </p>
+
+
+                <a href="#" class="continue">
+
+                    Continue
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+
+
+            <!-- ADMINISTRATOR -->
+
+            <div class="card">
+
+                <div class="card-icon admin">
+                    ♢
+                </div>
+
+
+                <h3>
+                    Administrator
+                </h3>
+
+
+                <p>
+                    Manage accounts, records, reports,
+                    and system settings.
+                </p>
+
+
+                <a href="#" class="continue">
+
+                    Continue
+
+                    <span>
+                        →
+                    </span>
+
+                </a>
+
+            </div>
+
+
+        </div>
+
     </section>
-  </main>
-  <footer><a class="brand footer-brand" href="landingpage.html"><span class="brand-mark small">OMSU</span><span class="brand-copy"><strong>OMSU</strong><small>Student Safety &amp; Access Control</small></span></a><p>© 2026 Occidental Mindoro State University</p><a href="login.html">Portal Login</a></footer>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+
+        <div class="footer-brand">
+
+            <div class="logo small-logo">
+                OMSU
+            </div>
+
+
+            <div>
+
+                <b>
+                    OMSU
+                </b>
+
+                <small>
+                    Student Safety &amp; Access Control
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="copyright">
+
+            © 2025 Occidental Mindoro State University
+
+        </div>
+
+
+
+        <div class="footer-links">
+
+            Privacy · Help Desk · Accessibility
+
+        </div>
+
+
+    </footer>
+
+
 </body>
 </html>
