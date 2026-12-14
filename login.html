@@ -1,43 +1,307 @@
-<!doctype html>
+<<<<<<< HEAD
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OMSU | Portal Login</title>
-  <link rel="stylesheet" href="loginstyle.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OMSU Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .background {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.15), rgba(255,255,255,0.15)),
+                url("campus.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="landingpage.html"><span class="brand-mark">OMSU</span><span class="brand-copy"><strong>OMSU</strong><small>Student Safety &amp; Access Control</small></span></a>
-    <a class="back-link" href="landingpage.html">← Back to portal selection</a>
-  </header>
-  <main class="login-layout">
-    <section class="login-intro"><p class="eyebrow">OCCIDENTAL MINDORO STATE UNIVERSITY</p><h1>Welcome back.<br><span>Access your portal.</span></h1><p>Sign in using the account role and credentials assigned to you.</p><div class="campus-tag">Mamburao Campus · Occidental Mindoro</div></section>
-    <section class="login-panel">
-      <div class="login-card">
-        <p class="eyebrow blue">SECURE SIGN IN</p><h2>Portal Login</h2><p class="muted">Enter your details to continue.</p>
-        <form id="loginForm">
-          <label for="role">Account role</label>
-          <select id="role" name="role" required><option value="">Select role</option><option value="student">Student</option><option value="parent">Parent / Guardian</option><option value="admin">Administrator</option></select>
-          <label for="identity">Email or Student ID</label>
-          <input id="identity" name="identity" type="text" autocomplete="username" placeholder="Enter email or student ID" required>
-          <label for="password">Password</label>
-          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-          <button type="submit">Sign in <span aria-hidden="true">→</span></button>
-        </form>
-        <p class="form-note">Demo interface only. Account authentication is not connected yet.</p>
-        <p class="signup-note">Need an account? <a href="register.html">Create account</a></p>
-      </div>
-    </section>
-  </main>
-  <script>
-    const params = new URLSearchParams(window.location.search);
-    const roleField = document.getElementById("role");
-    if (["student", "parent", "admin"].includes(params.get("role"))) roleField.value = params.get("role");
-    document.getElementById("loginForm").addEventListener("submit", event => {
-      event.preventDefault();
-      alert("This login page is currently a front-end prototype. Authentication has not been connected.");
-    });
-  </script>
+
+    <!-- BACKGROUND -->
+    <div 
+        style="background-image: url('https://mimaropa.ched.gov.ph/wp-content/uploads/2024/06/Tamaraw-Strength.png'); background-size: cover; background-position: center; background-attachment: fixed;"
+        - Yellow diagonal shapes -->
+        <div class="absolute top-0 right-0
+                    w-[600px] h-2
+                    bg-yellow-400
+                    rotate-[-25deg]
+                    translate-x-40 -translate-y-5">
+        </div>
+
+        <div class="absolute bottom-0 right-0
+                    w-[600px] h-32
+                    bg-yellow-400
+                    rotate-[-25deg]
+                    translate-x-32 translate-y-16">
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+        <div class="relative z-10 min-h-screen
+                    flex flex-col items-center
+                    pt-12 px-5">
+
+
+            <!-- UNIVERSITY HEADER -->
+            <div class="bg-white rounded-xl
+                        shadow-lg
+                        px-8 py-4
+                        flex items-center
+                        gap-5
+                        max-w-4xl w-full">
+
+                <img src="https://omsu.edu.ph/images/omsc.logo.png"
+                     alt="OMSU Logo"
+                     class="w-28 h-28 object-contain">
+
+                <div>
+                    <h1 class="text-3xl md:text-5xl
+                               font-bold text-blue-900">
+                        OCCIDENTAL MINDORO
+                    </h1>
+
+                    <h2 class="text-2xl md:text-4xl
+                               font-bold text-blue-900">
+                        STATE UNIVERSITY
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN CARD -->
+            <div class="bg-white
+                        rounded-3x2
+                        shadow-xl
+                        mt-10
+                        p-7
+                        w-full
+                        max-w-5xl
+                        md:px-16">
+
+                <!-- TITLE -->
+                <h2 class="text-center
+                           text-4xl md:text-5xl
+                           font-bold
+                           text-blue-900
+                           mb-10">
+                    Welcome to OMSU
+                </h2>
+
+
+                <!-- TABS -->
+                <div class="grid grid-cols-2 gap-4 mb-8">
+
+                    <button
+                        id="loginTab"
+                        class="bg-blue-800
+                               text-white
+                               py-4
+                               rounded-lg
+                               text-2xl
+                               font-bold">
+                        Log In
+                    </button>
+
+                    <button
+                        onclick="window.location.href='register.html'"
+                        class="border-2
+                               border-gray-500
+                               text-blue-900
+                               py-4
+                               rounded-lg
+                               text-2xl
+                               font-bold
+                               hover:bg-gray-100">
+                        Sign up
+                    </button>
+
+                </div>
+
+
+                <!-- LOGIN FORM -->
+                <form id="loginForm">
+
+                    <!-- ROLE -->
+                    <div class="border-2 border-gray-500
+                                rounded-xl
+                                p-5
+                                mb-5">
+
+                        <div class="flex items-center gap-5">
+
+                            <!-- USER ICON -->
+                            <div class="text-5xl">
+                                👤
+                            </div>
+
+                            <div class="flex-1">
+
+                                <label
+                                    class="block
+                                           text-xl
+                                           font-bold
+                                           text-gray-800
+                                           mb-2">
+                                    Role
+                                </label>
+
+                                <select
+                                    id="role"
+                                    required
+                                    class="w-full
+                                           border-2
+                                           border-gray-400
+                                           rounded-lg
+                                           px-4
+                                           py-3
+                                           text-lg
+                                           bg-white">
+
+                                    <option value="">
+                                        - Select your role -
+                                    </option>
+
+                                    <option value="student">
+                                        Student
+                                    </option>
+
+
+                                    <option value="parent">
+                                        Parent
+                                    </option>
+
+                                    <option value="admin">
+                                        Administrator
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PASSWORD -->
+                        <div class="flex items-center gap-5 mt-7">
+
+                            <!-- LOCK ICON -->
+                            <div class="text-5xl">
+                                🔒
+                            </div>
+
+                            <div class="flex-1">
+
+                                <label
+                                    class="block
+                                           text-xl
+                                           font-bold
+                                           text-gray-800
+                                           mb-2">
+                                    Password
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="password"
+                                    placeholder="- Enter your Password -"
+                                    required
+                                    class="w-full
+                                           border-2
+                                           border-gray-400
+                                           rounded-lg
+                                           px-4
+                                           py-3
+                                           text-lg">
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGIN BUTTON -->
+                    <button
+                        type="submit"
+                        class="w-full
+                               bg-blue-800
+                               hover:bg-blue-900
+                               text-white
+                               py-4
+                               rounded-lg
+                               text-2xl
+                               font-bold
+                               transition">
+
+                        LOG IN
+
+                    </button>
+
+                </form>
+
+
+                <!-- SIGN UP -->
+                <div class="text-center
+                            mt-12
+                            text-xl
+                            text-blue-900
+                            font-bold">
+
+                    Don't have an account?
+
+                    <a href="register.html"
+                       class="ml-3 hover:underline">
+                        SIGN UP
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const role = document.getElementById("role").value;
+            const password = document.getElementById("password").value;
+
+            if (role === "" || password === "") {
+                alert("Please complete all fields.");
+                return;
+            }
+
+            // Temporary login
+            alert("Login successful!");
+
+            // Example: go to dashboard
+            // window.location.href = "dashboard.html";
+
+        });
+
+    </script>
+
 </body>
 </html>
+=======
+>>>>>>> 6047ac4f61f66546b38676d20c2bf5145da110dd
