@@ -1,0 +1,41 @@
+-- OMSU Student Safety & Access Control database schema
+SET NAMES utf8mb4;
+CREATE TABLE IF NOT EXISTS users (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ student_id VARCHAR(40) NOT NULL UNIQUE, full_name VARCHAR(150) NOT NULL,
+ email VARCHAR(190) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL,
+ role ENUM('student','parent','teacher','admin') NOT NULL DEFAULT 'student',
+ course VARCHAR(80) NULL, year_section VARCHAR(40) NULL, birth_date DATE NULL,
+ gender VARCHAR(40) NULL, address VARCHAR(255) NULL,
+ status ENUM('active','inactive') NOT NULL DEFAULT 'active',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ KEY idx_class(role,course,year_section)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS face_profiles (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, user_id BIGINT UNSIGNED NOT NULL UNIQUE,
+ face_descriptor JSON NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ CONSTRAINT fk_face_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS attendance (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, student_id BIGINT UNSIGNED NOT NULL,
+ event_type ENUM('IN','OUT') NOT NULL, latitude DECIMAL(10,7) NOT NULL,
+ longitude DECIMAL(10,7) NOT NULL, campus_distance_m INT NULL,
+ face_distance DECIMAL(8,5) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ KEY idx_att_student_date(student_id,created_at),
+ CONSTRAINT fk_att_student FOREIGN KEY(student_id) REFERENCES users(id) ON DELETE RESTRICT
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS guardian_links (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, guardian_id BIGINT UNSIGNED NOT NULL,
+ student_id BIGINT UNSIGNED NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_guardian_student(guardian_id,student_id),
+ CONSTRAINT fk_guardian FOREIGN KEY(guardian_id) REFERENCES users(id) ON DELETE CASCADE,
+ CONSTRAINT fk_child FOREIGN KEY(student_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+CREATE TABLE IF NOT EXISTS audit_logs (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, user_id BIGINT UNSIGNED NULL,
+ action VARCHAR(80) NOT NULL, details VARCHAR(500) NULL, ip_address VARCHAR(45) NULL,
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, KEY idx_audit_user_date(user_id,created_at),
+ CONSTRAINT fk_audit_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
