@@ -26,3 +26,8 @@ body{
 .authintro:after{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-95px;bottom:-115px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 24px #ffffff0a,0 0 0 48px #ffffff08}
 .hero{background-image:linear-gradient(115deg,rgba(8,38,75,.97),rgba(23,77,126,.91)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='520' viewBox='0 0 900 520'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.13' stroke-width='2'%3E%3Cpath d='M0 440L200 230l150 150 170-210 380 270'/%3E%3Cpath d='M0 485L200 275l150 150 170-210 380 270'/%3E%3Ccircle cx='735' cy='105' r='65'/%3E%3Ccircle cx='735' cy='105' r='90'/%3E%3C/g%3E%3C/svg%3E");background-size:cover;background-position:center}
 @media(max-width:560px){.seal{width:40px;height:40px;flex-basis:40px}}
+
+/* Uploaded official OMSU logo and campus photograph */
+.seal{background:#fff url("../images/omSU-logo.png") center/contain no-repeat;border:0;border-radius:50%;box-shadow:0 3px 12px #0b2e5930}
+.authintro{background-image:linear-gradient(145deg,rgba(5,28,57,.88),rgba(12,65,112,.78)),url("../images/campus-background.webp");background-size:cover;background-position:center}
+.hero{background-image:linear-gradient(115deg,rgba(8,38,75,.90),rgba(23,77,126,.78)),url("../images/campus-background.webp");background-size:cover;background-position:center}
