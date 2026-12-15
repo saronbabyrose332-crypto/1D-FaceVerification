@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Messages | OMSU</title>
+
+    <link rel="stylesheet" href="messages.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="messages.js" defer></script>
+</head>
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <!-- OMSU LOGO -->
+        <div class="brand">
+            <img src="photo/logo.png"
+                 alt="OMSU Logo"
+                 class="school-logo">
+
+            <div class="brand-text">
+                <h2>OMSU</h2>
+                <p>Student Safety &amp; Access Control</p>
+            </div>
+        </div>
+
+        <!-- STUDENT PROFILE -->
+        <div class="profile">
+            <div class="avatar">MA</div>
+
+            <div class="profile-details">
+                <h3>Maria A. Santos</h3>
+                <p>BSIT ID - 2024-00162</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <!-- SIDEBAR NAVIGATION -->
+        <nav class="menu">
+
+            <a href="dash.html" class="menu-link">
+                <span class="menu-icon">⌂</span>
+                <span>Overview</span>
+            </a>
+
+            <a href="scanner.html" class="menu-link">
+                <span class="menu-icon">▦</span>
+                <span>QR Attendance</span>
+            </a>
+
+            <a href="nverified.html" class="menu-link">
+                <span class="menu-icon">◉</span>
+                <span>Face Verification</span>
+            </a>
+
+            <button type="button" class="menu-link unavailable"
+                    data-page="Attendance History">
+                <span class="menu-icon">▤</span>
+                <span>Attendance History</span>
+            </button>
+
+            <button type="button" class="menu-link unavailable"
+                    data-page="Campus Status">
+                <span class="menu-icon">⌖</span>
+                <span>Campus Status</span>
+            </button>
+
+            <button type="button" class="menu-link unavailable"
+                    data-page="Class Schedule">
+                <span class="menu-icon">▣</span>
+                <span>Class Schedule</span>
+            </button>
+
+            <a href="recentact.html" class="menu-link">
+                <span class="menu-icon">◷</span>
+                <span>Recent Activity</span>
+            </a>
+
+            <a href="notifications.html" class="menu-link">
+                <span class="menu-icon">♧</span>
+                <span>Notifications</span>
+            </a>
+
+            <a href="messages.html" class="menu-link active">
+                <span class="menu-icon">▤</span>
+                <span>Messages</span>
+                <span class="active-dot"></span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="prototype-note">
+                <span></span>
+                <div>
+                    
+                </div>
+            </div>
+
+            <button type="button" class="logout-button" id="logoutBtn">
+                <span>⇥</span>
+                <span>Log out</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <p class="breadcrumb">
+                Student Portal / <span>Messages</span>
+            </p>
+
+            <div class="topbar-actions">
+
+                <button type="button"
+                        class="notification-button"
+                        id="notificationBtn"
+                        title="Notifications">
+                    ♧
+                </button>
+
+                <div class="top-profile">
+                    <div class="top-avatar">M</div>
+                    <span>Maria A. Santos</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <div class="page-top">
+                <a href="dashboard.html" class="back-dashboard">
+                    ← Dashboard
+                </a>
+            </div>
+
+            <div class="heading-row">
+
+                <div>
+                    <p class="section-label">HELP &amp; SUPPORT</p>
+                    <h1>Messages</h1>
+                </div>
+
+                <button type="button"
+                        class="new-concern-btn"
+                        id="newConcernBtn">
+                    New concern
+                </button>
+
+            </div>
+
+            <!-- CONCERN LIST -->
+            <div class="concern-list" id="concernList"></div>
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state" id="emptyState" hidden>
+
+                <div class="empty-icon">✉</div>
+
+                <h3>No concerns yet</h3>
+
+                <p>Click New concern to submit your first concern.</p>
+
+                <button type="button"
+                        class="new-concern-btn"
+                        id="emptyNewConcern">
+                    New concern
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            OMSU Student Safety &amp; Access Control System
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- NEW CONCERN MODAL -->
+<div class="modal-overlay" id="newConcernModal" hidden>
+
+    <div class="modal new-concern-modal">
+
+        <div class="modal-heading">
+            <h2>New concern</h2>
+
+            <button type="button"
+                    class="close-text-btn"
+                    id="closeNewModal">
+                Close
+            </button>
+        </div>
+
+        <form id="concernForm">
+
+            <label for="concernCategory">Category</label>
+
+            <select id="concernCategory" required>
+                <option value="Attendance" selected>Attendance</option>
+                <option value="Account">Account</option>
+                <option value="Face Verification">Face Verification</option>
+                <option value="QR Attendance">QR Attendance</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label for="concernSubject">Subject</label>
+
+            <input
+                type="text"
+                id="concernSubject"
+                placeholder="Enter your concern subject"
+                maxlength="100"
+                required
+            >
+
+            <label for="concernMessage">Message</label>
+
+            <textarea
+                id="concernMessage"
+                rows="5"
+                placeholder="Write your concern here..."
+                maxlength="1000"
+                required
+            ></textarea>
+
+            <button type="submit" class="submit-btn">
+                Submit concern
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- CONCERN DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal" hidden>
+
+    <div class="modal details-modal">
+
+        <div class="modal-heading">
+            <h2>Concern details</h2>
+
+            <button type="button"
+                    class="close-text-btn"
+                    id="closeDetailsModal">
+                Close
+            </button>
+        </div>
+
+        <div class="detail-status">
+            <span class="pending-status">● Pending</span>
+            <span id="detailsId">001</span>
+        </div>
+
+        <div class="detail-box">
+
+            <p class="detail-label">Category</p>
+            <p id="detailsCategory"></p>
+
+            <p class="detail-label">Subject</p>
+            <p id="detailsSubject"></p>
+
+            <p class="detail-label">Message</p>
+            <p id="detailsMessage"></p>
+
+            <p class="detail-label">Date submitted</p>
+            <p id="detailsDate"></p>
+
+        </div>
+
+        <button type="button"
+                class="submit-btn full-button"
+                id="detailsDoneBtn">
+            Done
+        </button>
+
+    </div>
+
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal" hidden>
+
+    <div class="modal">
+
+        <h2>Confirm Logout</h2>
+
+        <p>Are you sure you want to log out of your account?</p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="secondary-button"
+                    id="cancelLogout">
+                Cancel
+            </button>
+
+            <button type="button"
+                    class="primary-button"
+                    id="confirmLogout">
+                Yes, Log out
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

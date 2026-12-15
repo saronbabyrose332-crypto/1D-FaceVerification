@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    
+
+
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <main class="login-page">
+
+        <!-- LEFT SIDE -->
+        <section class="left-panel">
+
+            <!-- CAMPUS BACKGROUND IMAGE -->
+            <img
+                src="7d3eedf0-30df-416e-970f-5d1c284084ee (2).jpg"
+                alt="OMSU Mamburao Campus"
+                class="left-bg"
+            >
+
+            <!-- DARK OVERLAY -->
+            <div class="left-overlay"></div>
+
+            <!-- BACK LINK -->
+            <a href="landing.html" class="back-link">
+                ← Back to role selection
+            </a>
+
+            <!-- SCHOOL CONTENT -->
+            <div class="school-content">
+
+                <a href="landing.html" class="brand">
+                    <img
+                        src="photo/logo.png"
+                        alt="OMSU Logo"
+                        class="school-logo"
+                    >
+                </a>
+
+                <p class="university-name">
+                    OCCIDENTAL MINDORO STATE UNIVERSITY
+                </p>
+
+                <h1>
+                    Student Safety &<br>
+                    Access Control
+                </h1>
+
+                <p class="system-description">
+                    Face Verification and Attendance Monitoring System
+                </p>
+
+                <p class="campus-location">
+                    ◈ Mamburao Campus - Occidental Mindoro
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+        <section class="right-panel">
+
+            <!-- LOGIN CARD -->
+            <div class="login-card">
+
+                <div class="user-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"></circle>
+                        <path d="M5.5 20c0-3.7 2.8-6 6.5-6s6.5 2.3 6.5 6"></path>
+                    </svg>
+                </div>
+
+                <p class="portal-label">PARENT PORTAL</p>
+
+                <h2>Welcome back</h2>
+
+                <form id="loginForm">
+
+                    <!-- EMAIL OR USERNAME -->
+                    <div class="form-group">
+                        <label for="email">
+                            Email or Uername
+                        </label>
+
+                        <input
+                            type="text"
+                            id="email"
+                            placeholder="Enter your email or student ID"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <!-- PASSWORD -->
+                    <div class="form-group">
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+                    </div>
+
+                    <!-- FORM OPTIONS -->
+                    <div class="form-options">
+
+                        <label class="show-password">
+                            <input type="checkbox" id="showPassword">
+                            Show password
+                        </label>
+
+                        <button
+                            type="button"
+                            class="forgot-password"
+                            id="forgotPassword">
+                            Forgot password?
+                        </button>
+
+                    </div>
+
+                    <!-- LOGIN MESSAGE -->
+                    <p id="loginMessage" class="login-message"></p>
+
+                    <!-- LOGIN BUTTON -->
+                    <button type="submit" class="login-button">
+    Log in <span>→</span>
+</button>
+
+                </form>
+
+                <!-- CREATE ACCOUNT -->
+                <p class="create-account-text">
+                    Don't have an account?
+                    <a href="registerper.html">Create an Account</a>
+                </p>
+
+            </div>
+
+            <!-- FOOTER -->
+            <p class="footer-text">
+                OMSU Mamburao Campus · Interactive prototype
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="parentlogin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,905 @@
+
+/* =========================================
+   OMSU PARENT PORTAL - ATTENDANCE SUMMARY
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f6fc;
+    color: #14233d;
+}
+
+.portal {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 184px;
+    min-width: 184px;
+    background: #071b39;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.brand {
+    height: 52px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.logo {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.brand h2 {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 1px;
+}
+
+.brand p {
+    font-size: 6px;
+    margin-top: 2px;
+    color: #d5dcec;
+}
+
+.profile {
+    margin: 14px 10px 0;
+    height: 52px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: #172c4d;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 9px;
+}
+
+.profile-avatar {
+    height: 30px;
+    width: 30px;
+    background: #f1c928;
+    color: #071b39;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 9px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.profile-info h4 {
+    font-size: 8px;
+    font-weight: 600;
+}
+
+.profile-info p {
+    color: #b7c4d9;
+    font-size: 7px;
+    margin-top: 3px;
+}
+
+.menu-label {
+    margin: 24px 16px 12px;
+    font-size: 6px;
+    color: #8294b3;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    padding: 0 8px;
+    gap: 4px;
+}
+
+.navigation a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 33px;
+    padding: 0 10px;
+    border-radius: 5px;
+    color: #c8d4e7;
+    text-decoration: none;
+    font-size: 8px;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+.navigation a:hover {
+    background: #17345c;
+    color: #fff;
+}
+
+.navigation a.active {
+    background: #2164d5;
+    color: #fff;
+}
+
+.nav-icon {
+    font-size: 13px;
+    width: 12px;
+    text-align: center;
+}
+
+.active-dot {
+    width: 4px;
+    height: 4px;
+    background: #f1c928;
+    border-radius: 50%;
+    margin-left: auto;
+}
+
+/* SIDEBAR BOTTOM */
+
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid rgba(255,255,255,0.10);
+    padding: 13px 10px 12px;
+}
+
+.session {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-left: 5px;
+}
+
+.shield {
+    color: #70b4a8;
+    font-size: 13px;
+}
+
+.session h5 {
+    font-size: 7px;
+    color: #d4deed;
+}
+
+.session p {
+    font-size: 6px;
+    color: #8192ad;
+    margin-top: 3px;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 6px 5px;
+    color: #c9d4e7;
+    background: transparent;
+    border: none;
+    font-size: 9px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.logout-btn:hover {
+    color: #ff7777;
+}
+
+/* TOP HEADER */
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 52px;
+    background: #fff;
+    border-bottom: 1px solid #e1e6ee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.breadcrumb {
+    color: #667085;
+    font-size: 8px;
+}
+
+.breadcrumb strong {
+    color: #26344a;
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.bell-btn {
+    background: transparent;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+    color: #27364d;
+    position: relative;
+}
+
+.bell-dot {
+    position: absolute;
+    top: 0;
+    right: -2px;
+    width: 5px;
+    height: 5px;
+    background: #dc3545;
+    border-radius: 50%;
+}
+
+.top-profile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.top-avatar {
+    width: 24px;
+    height: 24px;
+    background: #f1c928;
+    color: #17233c;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.top-profile h4 {
+    font-size: 8px;
+    color: #25344b;
+}
+
+.top-profile p {
+    font-size: 6px;
+    color: #8a94a6;
+    margin-top: 3px;
+}
+
+/* CONTENT */
+
+.content {
+    padding: 28px 5% 50px;
+}
+
+.content-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.prototype-label {
+    background: #fff4c9;
+    color: #695522;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 7px;
+    font-weight: bold;
+}
+
+.back-link {
+    text-decoration: none;
+    color: #28374d;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.back-link:hover {
+    color: #2164d5;
+}
+
+.page-heading {
+    margin-top: 25px;
+}
+
+.eyebrow {
+    color: #174580;
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.page-heading h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 23px;
+    font-weight: normal;
+    color: #17243a;
+}
+
+.subtitle {
+    font-size: 9px;
+    color: #7b8495;
+    margin-top: 10px;
+}
+
+/* STUDENT SELECTOR */
+
+.student-panel {
+    margin-top: 22px;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e7ebf2;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(25,42,70,0.04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.student-label label {
+    font-size: 10px;
+    font-weight: bold;
+    color: #26364e;
+}
+
+.student-label p {
+    font-size: 8px;
+    color: #8993a3;
+    margin-top: 5px;
+}
+
+.student-panel select {
+    min-width: 200px;
+    padding: 9px 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 6px;
+    color: #33445e;
+    background: #fff;
+    font-size: 9px;
+    outline: none;
+}
+
+/* SUMMARY CARDS */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.summary-card {
+    background: #fff;
+    border-radius: 9px;
+    padding: 17px;
+    border: 1px solid #e8edf4;
+    box-shadow: 0 3px 12px rgba(25,42,70,0.04);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-top p {
+    color: #657187;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.card-icon {
+    width: 25px;
+    height: 25px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.present-card .card-icon {
+    background: #e8f7ee;
+    color: #239454;
+}
+
+.late-card .card-icon {
+    background: #fff5df;
+    color: #d99b18;
+}
+
+.absent-card .card-icon {
+    background: #ffebeb;
+    color: #d94747;
+}
+
+.rate-card .card-icon {
+    background: #eaf1ff;
+    color: #2164d5;
+}
+
+.summary-card h2 {
+    font-size: 24px;
+    margin-top: 13px;
+    color: #17243a;
+}
+
+.card-note {
+    font-size: 8px;
+    color: #8b95a5;
+    margin-top: 6px;
+}
+
+/* CAMPUS STATUS */
+
+.campus-status-panel {
+    margin-top: 18px;
+    background: #fff;
+    border: 1px solid #e7ebf2;
+    border-radius: 9px;
+    padding: 17px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(25,42,70,0.04);
+}
+
+.section-label {
+    font-size: 7px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #174580;
+}
+
+.campus-status-panel h3 {
+    font-size: 12px;
+    color: #25354e;
+    margin-top: 7px;
+}
+
+.campus-description {
+    font-size: 8px;
+    color: #8b95a5;
+    margin-top: 5px;
+}
+
+.campus-status-badge {
+    padding: 8px 12px;
+    background: #e8f7ee;
+    color: #239454;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.campus-status-badge.outside {
+    background: #fff1e6;
+    color: #d87925;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #239454;
+    border-radius: 50%;
+}
+
+.campus-status-badge.outside .status-dot {
+    background: #d87925;
+}
+
+/* HISTORY PANEL */
+
+.history-panel {
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid #e7ebf2;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px rgba(25,42,70,0.04);
+    padding: 18px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.history-header h2 {
+    font-size: 15px;
+    color: #17243a;
+    margin-top: 7px;
+}
+
+.history-subtitle {
+    font-size: 8px;
+    color: #8b95a5;
+    margin-top: 5px;
+}
+
+.export-btn {
+    background: #2164d5;
+    color: #fff;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.export-btn:hover {
+    background: #174fae;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding: 13px;
+    background: #f8faff;
+    border: 1px solid #e9edf5;
+    border-radius: 7px;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-group label {
+    font-size: 8px;
+    font-weight: bold;
+    color: #68758a;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 8px 10px;
+    border: 1px solid #dce2eb;
+    background: #fff;
+    border-radius: 5px;
+    font-size: 9px;
+    color: #33445e;
+    outline: none;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    border-color: #2164d5;
+}
+
+.clear-btn {
+    padding: 8px 12px;
+    border: 1px solid #dce2eb;
+    background: #fff;
+    color: #062658;
+    border-radius: 5px;
+    font-size: 9px;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    background: #edf3ff;
+    color: #2164d5;
+}
+
+/* TABLE */
+
+.table-container {
+    margin-top: 17px;
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #f5f7fb;
+}
+
+th {
+    text-align: left;
+    font-size: 8px;
+    font-weight: bold;
+    color: #69778c;
+    padding: 12px 10px;
+    border-bottom: 1px solid #e5eaf1;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 9px;
+    color: #46566e;
+    white-space: nowrap;
+}
+
+tbody tr:hover {
+    background: #f9fbff;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 15px;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.status-badge.present {
+    color: #218344;
+    background: #e8f7ee;
+}
+
+.status-badge.late {
+    color: #b78011;
+    background: #fff5df;
+}
+
+.status-badge.absent {
+    color: #c83d3d;
+    background: #ffebeb;
+}
+
+.empty-state {
+    display: none;
+    padding: 30px 10px;
+    text-align: center;
+    color: #8993a3;
+    font-size: 10px;
+}
+
+.empty-state.show {
+    display: block;
+}
+
+.table-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 14px;
+    font-size: 8px;
+    color: #8993a3;
+}
+
+/* LOGOUT MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5,19,42,0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal-box {
+    background: #fff;
+    width: 320px;
+    max-width: 100%;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.18);
+}
+
+.modal-icon {
+    height: 45px;
+    width: 45px;
+    margin: 0 auto 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #dc3545;
+    font-size: 22px;
+}
+
+.modal-box h2 {
+    font-size: 17px;
+    color: #17243a;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #748094;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.cancel-btn {
+    background: #fff;
+    color: #526075;
+    border: 1px solid #d9e0ea;
+}
+
+.confirm-btn {
+    background: #dc3545;
+    color: #fff;
+    border: 1px solid #dc3545;
+}
+
+.confirm-btn:hover {
+    background: #bb2635;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .summary-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .sidebar {
+        width: 150px;
+        min-width: 150px;
+    }
+
+    .brand {
+        padding: 0 8px;
+    }
+
+    .profile {
+        margin: 10px 6px;
+    }
+
+    .navigation {
+        padding: 0 5px;
+    }
+
+    .navigation a {
+        gap: 6px;
+        font-size: 7px;
+    }
+
+    .content {
+        padding: 22px 15px;
+    }
+
+    .topbar {
+        padding: 0 10px;
+    }
+
+    .top-right {
+        gap: 10px;
+    }
+
+    .student-panel {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .student-panel select {
+        width: 100%;
+    }
+
+    .page-heading h1 {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 450px) {
+    .sidebar {
+        width: 65px;
+        min-width: 65px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .brand > div:last-child,
+    .profile-info,
+    .menu-label {
+        display: none;
+    }
+
+    .profile {
+        justify-content: center;
+        padding: 5px;
+    }
+
+    .navigation a {
+        justify-content: center;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .nav-icon {
+        font-size: 15px;
+    }
+
+    .sidebar-bottom {
+        padding: 10px 5px;
+    }
+
+    .session div {
+        display: none;
+    }
+
+    .logout-btn {
+        justify-content: center;
+        font-size: 0;
+    }
+
+    .content {
+        padding: 20px 10px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .campus-status-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .history-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

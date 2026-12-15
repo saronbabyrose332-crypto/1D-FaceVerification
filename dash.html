@@ -1,0 +1,302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OMSU Student Safety & Access Control</title>
+  <link rel="stylesheet" href="dash.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">OMSU</div>
+      <div>
+        <strong>OMSU</strong>
+        <small>Student Safety System</small>
+      </div>
+      <button class="close-sidebar" id="closeSidebar" aria-label="Close menu"><i class="fa fa-xmark"></i></button>
+    </div>
+
+    <div class="menu-label">STUDENT MENU</div>
+    <nav class="navigation">
+      <button class="nav-link active" data-page="dashboard"><i class="fa fa-house"></i><span>Dashboard</span></button>
+      <button class="nav-link" data-page="scanner"><i class="fa fa-qrcode"></i><span>QR Attendance</span></button>
+      <button class="nav-link" data-page="campus"><i class="fa fa-location-dot"></i><span>Campus Status</span></button>
+      <button class="nav-link" data-page="history"><i class="fa fa-calendar-check"></i><span>Attendance History</span></button>
+      <button class="nav-link" data-page="face"><i class="fa fa-user-check"></i><span>Face Verification</span></button>
+      <button class="nav-link" data-page="schedule"><i class="fa fa-calendar-days"></i><span>Class Schedule</span></button>
+      <button class="nav-link" data-page="notifications"><i class="fa fa-bell"></i><span>Notifications</span><span class="nav-count" id="notificationCount" hidden>0</span></button>
+      <button class="nav-link" data-page="messages"><i class="fa fa-envelope"></i><span>Messages</span></button>
+    </nav>
+
+    <div class="menu-label">ACCOUNT</div>
+    <nav class="navigation">
+      <button class="nav-link" data-page="profile"><i class="fa fa-user"></i><span>My Profile</span></button>
+      <button class="nav-link" data-page="settings"><i class="fa fa-gear"></i><span>Settings</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="nav-link logout" id="logoutBtn"><i class="fa fa-right-from-bracket"></i><span>Logout</span></button>
+      <small class="sidebar-footer">Occidental Mindoro State University</small>
+    </div>
+  </aside>
+
+  <div class="overlay" id="overlay"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fa fa-bars"></i></button>
+      <div class="top-heading">
+        <strong id="pageHeading">Dashboard</strong>
+        <small>Occidental Mindoro State University</small>
+      </div>
+      <div class="top-actions">
+        <button class="top-icon" data-go="notifications" aria-label="Notifications"><i class="fa fa-bell"></i></button>
+        <div class="user-avatar" id="topAvatar">S</div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+        <div class="page-intro">
+          <div><h1>Student Dashboard</h1><p>Welcome to your student safety and attendance portal.</p></div>
+          <div class="date-display" id="todayDate"></div>
+        </div>
+
+        <div class="welcome-panel">
+          <div>
+            <span class="eyebrow">STUDENT PORTAL</span>
+            <h2>Welcome, <span id="welcomeName">Student</span>!</h2>
+            <p>Manage your attendance, campus status, and student information.</p>
+          </div>
+          <i class="fa fa-shield-halved welcome-icon"></i>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <div class="stat-icon blue"><i class="fa fa-calendar-check"></i></div>
+            <span>Today's Attendance</span>
+            <h3 id="todayAttendance">No Record</h3>
+            <small>Based on recorded attendance</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon green"><i class="fa fa-location-dot"></i></div>
+            <span>Campus Status</span>
+            <h3 id="dashboardCampus">Not Checked</h3>
+            <small id="dashboardGpsTime">GPS not checked</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon yellow"><i class="fa fa-clock"></i></div>
+            <span>Current Time</span>
+            <h3 id="liveClock">--:--:--</h3>
+            <small id="liveDate"></small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon purple"><i class="fa fa-user-check"></i></div>
+            <span>Face Verification</span>
+            <h3 id="dashboardFace">Not Verified</h3>
+            <small>Verification service status</small>
+          </article>
+        </div>
+
+        <div class="two-column">
+          <article class="panel">
+            <div class="panel-heading"><h3>Quick Actions</h3></div>
+            <div class="quick-grid">
+              <button class="quick-action" data-go="scanner"><i class="fa fa-qrcode"></i><span>Scan QR Code</span></button>
+              <button class="quick-action" data-go="campus"><i class="fa fa-location-dot"></i><span>Check Location</span></button>
+              <button class="quick-action" data-go="history"><i class="fa fa-calendar-check"></i><span>View Attendance</span></button>
+              <button class="quick-action" data-go="face"><i class="fa fa-user-check"></i><span>Face Verification</span></button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><h3>Student Information</h3><button class="text-button" data-go="profile">View Profile</button></div>
+            <div class="info-list">
+              <div><span>Student ID</span><strong id="dashStudentId">Not provided</strong></div>
+              <div><span>Course</span><strong id="dashCourse">Not provided</strong></div>
+              <div><span>Year & Section</span><strong id="dashSection">Not provided</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Recent Attendance</h3><button class="text-button" data-go="history">See All</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Event</th><th>Time</th><th>Record Status</th></tr></thead>
+              <tbody id="recentAttendanceTable"><tr><td colspan="4" class="empty-cell">No attendance records available.</td></tr></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- QR SCANNER -->
+      <section class="page" id="scanner">
+        <div class="page-intro"><div><h1>QR Attendance</h1><p>Scan the official campus QR code for attendance.</p></div></div>
+        <div class="two-column scanner-layout">
+          <article class="panel">
+            <div class="panel-heading"><h3>QR Code Scanner</h3><span class="status-pill neutral" id="cameraStatus">Camera Off</span></div>
+            <div id="reader"></div>
+            <p class="helper-text" id="scannerMessage">Allow camera access to start scanning.</p>
+            <div class="button-row">
+              <button class="primary-button" id="startScanner"><i class="fa fa-camera"></i> Open Camera</button>
+              <button class="secondary-button" id="stopScanner" disabled><i class="fa fa-stop"></i> Stop Camera</button>
+            </div>
+          </article>
+          <article class="panel">
+            <h3>Scan Information</h3>
+            <div class="scan-result-icon"><i class="fa fa-qrcode"></i></div>
+            <h4 id="scanResultTitle">Waiting for QR scan</h4>
+            <p id="scanResultText">The result of your QR scan will appear here.</p>
+            <div class="divider"></div>
+            <div class="info-list">
+              <div><span>Scan Date</span><strong id="scanDate">--</strong></div>
+              <div><span>Scan Time</span><strong id="scanTime">--</strong></div>
+              <div><span>GPS Status</span><strong id="scanGpsStatus">Not checked</strong></div>
+            </div>
+          </article>
+        </div>
+        <div class="notice"><i class="fa fa-circle-info"></i><span>Detecting a QR code does not automatically record attendance. The official QR must first be validated by the attendance server.</span></div>
+      </section>
+
+      <!-- CAMPUS GPS -->
+      <section class="page" id="campus">
+        <div class="page-intro"><div><h1>Campus Status</h1><p>Check your current GPS location in relation to the campus.</p></div></div>
+        <div class="two-column">
+          <article class="panel location-main">
+            <div class="location-big-icon"><i class="fa fa-location-crosshairs"></i></div>
+            <span class="eyebrow">CURRENT CAMPUS STATUS</span>
+            <h2 id="campusStatus">Location Not Checked</h2>
+            <p id="locationMessage">Press the button below and allow location access.</p>
+            <button class="primary-button" id="getLocation"><i class="fa fa-crosshairs"></i> Get Current Location</button>
+            <div class="gps-progress" id="gpsProgress" hidden>Getting GPS location...</div>
+          </article>
+          <article class="panel">
+            <h3>Location Details</h3>
+            <div class="info-list location-details">
+              <div><span>Latitude</span><strong id="latitude">--</strong></div>
+              <div><span>Longitude</span><strong id="longitude">--</strong></div>
+              <div><span>Distance from campus</span><strong id="distance">--</strong></div>
+              <div><span>GPS Accuracy</span><strong id="accuracy">--</strong></div>
+              <div><span>Last Updated</span><strong id="gpsUpdated">--</strong></div>
+            </div>
+            <a class="map-link" href="https://www.google.com/maps?q=13.232181,120.589280" target="_blank" rel="noopener"><i class="fa fa-map"></i> View OMSU Campus Map</a>
+          </article>
+        </div>
+        <div class="notice"><i class="fa fa-triangle-exclamation"></i><span>GPS radius is initially set to 150 meters and must be calibrated against the actual campus boundary. Browser GPS alone is not proof of physical presence.</span></div>
+      </section>
+
+      <!-- ATTENDANCE HISTORY -->
+      <section class="page" id="history">
+        <div class="page-intro"><div><h1>Attendance History</h1><p>Review your official recorded attendance.</p></div></div>
+        <article class="panel">
+          <div class="filter-row">
+            <input type="date" id="historyDate" aria-label="Filter by date">
+            <select id="historyType" aria-label="Filter by event">
+              <option value="">All Events</option><option value="IN">Time In</option><option value="OUT">Time Out</option>
+            </select>
+            <button class="secondary-button" id="clearFilters">Clear Filters</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Event</th><th>Time</th><th>Location Status</th><th>Status</th></tr></thead>
+              <tbody id="historyTable"><tr><td colspan="5" class="empty-cell">No official attendance records available.</td></tr></tbody>
+            </table>
+          </div>
+          <p class="helper-text">Attendance records will appear here after they are retrieved from the official server.</p>
+        </article>
+      </section>
+
+      <!-- FACE VERIFICATION -->
+      <section class="page" id="face">
+        <div class="page-intro"><div><h1>Face Verification</h1><p>Student identity verification.</p></div></div>
+        <div class="two-column">
+          <article class="panel">
+            <div class="panel-heading"><h3>Camera Preview</h3><span class="status-pill neutral" id="faceCameraStatus">Camera Off</span></div>
+            <video id="faceVideo" autoplay playsinline muted></video>
+            <div class="button-row">
+              <button class="primary-button" id="startFaceCamera"><i class="fa fa-camera"></i> Open Camera</button>
+              <button class="secondary-button" id="stopFaceCamera" disabled>Stop Camera</button>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="scan-result-icon"><i class="fa fa-user-shield"></i></div>
+            <h3>Verification Status</h3>
+            <h4 id="faceStatus">No Verification Service Connected</h4>
+            <p id="faceMessage">Camera preview does not identify or verify a person's face. Connect an authorized face verification service to enable identity matching.</p>
+          </article>
+        </div>
+        <div class="notice"><i class="fa fa-lock"></i><span>Face matching and registration require a secure backend, consent, protected biometric templates, and an authorized verification process.</span></div>
+      </section>
+
+      <!-- SCHEDULE -->
+      <section class="page" id="schedule">
+        <div class="page-intro"><div><h1>Class Schedule</h1><p>Your official class schedule.</p></div></div>
+        <article class="panel">
+          <div class="empty-state"><i class="fa fa-calendar-days"></i><h3>No Schedule Available</h3><p>Your schedule will appear here when the official school schedule service is connected.</p></div>
+        </article>
+      </section>
+
+      <!-- NOTIFICATIONS -->
+      <section class="page" id="notifications">
+        <div class="page-intro"><div><h1>Notifications</h1><p>Important updates about your student account.</p></div></div>
+        <article class="panel">
+          <div class="empty-state"><i class="fa fa-bell"></i><h3>No Notifications</h3><p>You currently have no notifications from the system.</p></div>
+        </article>
+      </section>
+
+      <!-- MESSAGES -->
+      <section class="page" id="messages">
+        <div class="page-intro"><div><h1>Messages</h1><p>Communication with authorized school personnel.</p></div></div>
+        <article class="panel">
+          <div class="empty-state"><i class="fa fa-envelope"></i><h3>Messaging Not Connected</h3><p>Your messages will appear here when the official messaging service is connected.</p></div>
+        </article>
+      </section>
+
+      <!-- PROFILE -->
+      <section class="page" id="profile">
+        <div class="page-intro"><div><h1>My Profile</h1><p>View your registered student information.</p></div></div>
+        <article class="panel profile-panel">
+          <div class="profile-avatar" id="profileAvatar">S</div>
+          <h2 id="profileName">Student</h2>
+          <p id="profileEmail">No email provided</p>
+          <div class="profile-grid">
+            <div><span>Student ID</span><strong id="profileId">Not provided</strong></div>
+            <div><span>Course</span><strong id="profileCourse">Not provided</strong></div>
+            <div><span>Year & Section</span><strong id="profileSection">Not provided</strong></div>
+            <div><span>Account Role</span><strong>Student</strong></div>
+          </div>
+          <p class="helper-text">Profile information is read-only until connected to the student account database.</p>
+        </article>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="settings">
+        <div class="page-intro"><div><h1>Settings</h1><p>Manage your browser permissions and account preferences.</p></div></div>
+        <article class="panel">
+          <h3>Device Permissions</h3>
+          <div class="setting-row"><div><strong>Camera</strong><p>Used for QR scanning and face verification camera preview.</p></div><button class="secondary-button" id="checkCameraPermission">Check Camera</button></div>
+          <div class="setting-row"><div><strong>Location</strong><p>Used to read your device GPS coordinates.</p></div><button class="secondary-button" id="checkLocationPermission">Check Location</button></div>
+          <p class="helper-text" id="permissionStatus" aria-live="polite">Permission status has not been checked.</p>
+        </article>
+        <article class="panel">
+          <h3>Account</h3>
+          <div class="setting-row"><div><strong>Sign out</strong><p>End your current student portal session.</p></div><button class="danger-button" id="settingsLogout">Logout</button></div>
+        </article>
+      </section>
+
+    </div>
+    <footer class="footer">Occidental Mindoro State University · Student Safety & Access Control</footer>
+  </main>
+</div>
+
+<script src="dash.js"></script>
+</body>
+</html>

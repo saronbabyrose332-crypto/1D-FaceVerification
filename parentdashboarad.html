@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMSU Parent / Guardian Dashboard</title>
+    <link rel="stylesheet" href="parentdashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="photo/logo.png" alt="OMSU Logo">
+            <div>
+                <h3>OMSU</h3>
+                <p>Student Safety & Access Control</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav class="sidebar-menu">
+            <button class="menu-link active" data-page="dashboard">
+                <i class="fa-solid fa-house"></i><span>Dashboard</span>
+            </button>
+            <button class="menu-link" data-page="attendance">
+                <i class="fa-solid fa-calendar-check"></i><span>Attendance Records</span>
+            </button>
+            <button class="menu-link" data-page="schedule">
+                <i class="fa-solid fa-calendar-days"></i><span>Class Schedule</span>
+            </button>
+            <button class="menu-link" data-page="verification">
+                <i class="fa-solid fa-face-smile"></i><span>Face Verification</span>
+            </button>
+            <button class="menu-link" data-page="notifications">
+                <i class="fa-solid fa-bell"></i><span>Notifications</span>
+                <span class="menu-count" id="sidebarNotificationCount">0</span>
+            </button>
+            <button class="menu-link" data-page="messages">
+                <i class="fa-solid fa-envelope"></i><span>Messages</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-label account-label">ACCOUNT</div>
+        <nav class="sidebar-menu">
+            <button class="menu-link" data-page="profile">
+                <i class="fa-solid fa-user"></i><span>My Profile</span>
+            </button>
+            <button class="menu-link" data-page="settings">
+                <i class="fa-solid fa-gear"></i><span>Settings</span>
+            </button>
+        </nav>
+
+        <!-- Logout stays at the bottom -->
+        <div class="sidebar-bottom">
+            <button class="menu-link logout-link" id="logoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div>
+                    <h2 id="pageTitle">Dashboard</h2>
+                    <p>Parent / Guardian Portal</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-bell" id="topNotificationBtn" title="Notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="bell-count" id="topNotificationCount">0</span>
+                </button>
+                <div class="top-profile">
+                    <div class="avatar">ES</div>
+                    <div>
+                        <strong id="topProfileName">Elena Santos</strong>
+                        <small>Parent / Guardian</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+
+            <!-- DASHBOARD -->
+            <section class="page-section active" id="dashboard">
+                <div class="welcome-banner">
+                    <div>
+                        <span class="welcome-tag">PARENT PORTAL</span>
+                        <h1>Welcome back, Elena!</h1>
+                        <p>Monitor your child's school attendance and campus activity.</p>
+                    </div>
+                    <i class="fa-solid fa-shield-halved welcome-icon"></i>
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Student Overview</h3>
+                        <p>View your linked student's information.</p>
+                    </div>
+                    <select id="studentSelector" class="select-control">
+                        <option value="Maria Angela Santos">Maria Angela Santos</option>
+                        <option value="John Michael Santos">John Michael Santos</option>
+                    </select>
+                </div>
+
+                <div class="student-card">
+                    <div class="student-avatar"><i class="fa-solid fa-user-graduate"></i></div>
+                    <div class="student-details">
+                        <span class="student-tag">LINKED STUDENT</span>
+                        <h2 id="studentName">Maria Angela Santos</h2>
+                        <p>BSIT - 1D</p>
+                        <p><i class="fa-solid fa-id-card"></i> Student ID: 2026-00124</p>
+                    </div>
+                    <div class="campus-status">
+                        <span class="status-dot"></span>
+                        Campus Monitoring Active
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div><p>Present Days</p><h2>18</h2><small>This month</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green"><i class="fa-solid fa-right-to-bracket"></i></div>
+                        <div><p>Time In</p><h2>7:35 AM</h2><small>Latest entry</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange"><i class="fa-solid fa-right-from-bracket"></i></div>
+                        <div><p>Time Out</p><h2>--:--</h2><small>Not recorded yet</small></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple"><i class="fa-solid fa-face-smile"></i></div>
+                        <div><p>Verification</p><h2>Verified</h2><small>Latest status</small></div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div><h3>Campus Location</h3><p>Student campus monitoring</p></div>
+                            <span class="live-label"><span></span> Monitoring</span>
+                        </div>
+                        <div class="map-placeholder">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <h3>OMSU - Mamburao Campus</h3>
+                            <p>Campus location monitoring area</p>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <div><h3>Quick Actions</h3><p>Access portal sections</p></div>
+                        </div>
+                        <div class="quick-actions">
+                            <button data-open="attendance"><i class="fa-solid fa-calendar-check"></i>Attendance Records</button>
+                            <button data-open="schedule"><i class="fa-solid fa-calendar-days"></i>Class Schedule</button>
+                            <button data-open="notifications"><i class="fa-solid fa-bell"></i>View Notifications</button>
+                            <button data-open="messages"><i class="fa-solid fa-envelope"></i>Send a Message</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <div><h3>Recent Attendance</h3><p>Latest student entry and exit records</p></div>
+                        <button class="text-button" data-open="attendance">View all</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Date</th><th>Time In</th><th>Time Out</th><th>Gate</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td>December 15, 2026</td><td>7:35 AM</td><td>--:--</td><td>Main Entrance</td><td><span class="status-badge present">Inside Campus</span></td></tr>
+                                <tr><td>December 14, 2026</td><td>7:42 AM</td><td>4:30 PM</td><td>Main Gate / Exit</td><td><span class="status-badge completed">Completed</span></td></tr>
+                                <tr><td>December 13, 2026</td><td>7:51 AM</td><td>4:25 PM</td><td>Main Gate / Exit</td><td><span class="status-badge completed">Completed</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ATTENDANCE -->
+            <section class="page-section" id="attendance">
+                <div class="page-intro"><h2>Attendance Records</h2><p>Monitor your linked student's time-in and time-out records.</p></div>
+                <div class="panel">
+                    <div class="filter-bar">
+                        <input type="search" id="attendanceSearch" placeholder="Search attendance...">
+                        <select id="attendanceMonth">
+                            <option value="all">All Months</option>
+                            <option value="December">December</option>
+                            <option value="November">November</option>
+                        </select>
+                        <button class="primary-button" id="exportAttendance"><i class="fa-solid fa-download"></i> Export CSV</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="attendanceTable">
+                            <thead><tr><th>Date</th><th>Time In</th><th>Time Out</th><th>Entry Gate</th><th>Exit Gate</th><th>Status</th></tr></thead>
+                            <tbody>
+                                <tr><td>December 15, 2026</td><td>7:35 AM</td><td>--:--</td><td>Main Entrance</td><td>--</td><td><span class="status-badge present">Inside Campus</span></td></tr>
+                                <tr><td>December 14, 2026</td><td>7:42 AM</td><td>4:30 PM</td><td>Main Entrance</td><td>Exit Gate</td><td><span class="status-badge completed">Completed</span></td></tr>
+                                <tr><td>December 13, 2026</td><td>7:51 AM</td><td>4:25 PM</td><td>Main Entrance</td><td>Exit Gate</td><td><span class="status-badge completed">Completed</span></td></tr>
+                                <tr><td>November 30, 2026</td><td>7:40 AM</td><td>4:35 PM</td><td>Main Entrance</td><td>Exit Gate</td><td><span class="status-badge completed">Completed</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SCHEDULE -->
+            <section class="page-section" id="schedule">
+                <div class="page-intro"><h2>Class Schedule</h2><p>View your student's weekly class schedule.</p></div>
+                <div class="panel">
+                    <div class="filter-bar">
+                        <input type="search" id="scheduleSearch" placeholder="Search subject or instructor...">
+                        <button class="secondary-button" id="resetSchedule">Reset</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table id="scheduleTable">
+                            <thead><tr><th>Day</th><th>Time</th><th>Subject</th><th>Instructor</th><th>Room</th></tr></thead>
+                            <tbody>
+                                <tr><td>Monday</td><td>8:00 AM - 10:00 AM</td><td>Introduction to Computing</td><td>Instructor</td><td>Room 101</td></tr>
+                                <tr><td>Tuesday</td><td>10:00 AM - 12:00 PM</td><td>Web Systems and Technologies</td><td>Instructor</td><td>Computer Lab</td></tr>
+                                <tr><td>Wednesday</td><td>1:00 PM - 3:00 PM</td><td>Programming</td><td>Instructor</td><td>Computer Lab</td></tr>
+                                <tr><td>Thursday</td><td>8:00 AM - 10:00 AM</td><td>Mathematics</td><td>Instructor</td><td>Room 102</td></tr>
+                                <tr><td>Friday</td><td>1:00 PM - 3:00 PM</td><td>Understanding the Self</td><td>Instructor</td><td>Room 103</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VERIFICATION -->
+            <section class="page-section" id="verification">
+                <div class="page-intro"><h2>Face Verification</h2><p>View your student's face verification activity.</p></div>
+                <div class="panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>Date</th><th>Time</th><th>Location</th><th>Activity</th><th>Result</th></tr></thead>
+                            <tbody>
+                                <tr><td>December 15, 2026</td><td>7:35 AM</td><td>Main Entrance</td><td>Time In</td><td><span class="status-badge verified">Verified</span></td></tr>
+                                <tr><td>December 14, 2026</td><td>4:30 PM</td><td>Exit Gate</td><td>Time Out</td><td><span class="status-badge verified">Verified</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="page-section" id="notifications">
+                <div class="page-intro notification-heading">
+                    <div><h2>Notifications</h2><p>Stay updated with messages and student activity.</p></div>
+                    <button class="secondary-button" id="markAllRead"><i class="fa-solid fa-check-double"></i> Mark all as read</button>
+                </div>
+                <div class="notification-summary">
+                    <div class="notification-summary-icon"><i class="fa-solid fa-bell"></i></div>
+                    <div><strong id="notificationSummaryCount">0 unread notifications</strong><p>Your latest portal updates appear here.</p></div>
+                </div>
+                <div class="notification-list" id="notificationList">
+                    <div class="empty-state"><i class="fa-regular fa-bell-slash"></i><h3>No notifications yet</h3><p>New messages and updates will appear here.</p></div>
+                </div>
+            </section>
+
+            <!-- MESSAGES -->
+            <section class="page-section" id="messages">
+                <div class="page-intro"><h2>Messages</h2><p>Send a message or concern to the school administrator.</p></div>
+                <div class="messages-layout">
+                    <div class="panel compose-panel">
+                        <div class="panel-header"><div><h3><i class="fa-regular fa-paper-plane"></i> Compose Message</h3><p>Write your concern below.</p></div></div>
+                        <form id="messageForm">
+                            <label for="messageSubject">Subject</label>
+                            <input type="text" id="messageSubject" placeholder="Enter message subject" required>
+                            <label for="messageText">Message</label>
+                            <textarea id="messageText" rows="6" placeholder="Type your message here..." required></textarea>
+                            <button type="submit" class="primary-button send-button"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+                        </form>
+                    </div>
+                    <div class="panel sent-panel">
+                        <div class="panel-header"><div><h3>Sent Messages</h3><p>Your message history.</p></div></div>
+                        <div id="sentMessages" class="sent-messages">
+                            <div class="empty-state"><i class="fa-regular fa-envelope"></i><h3>No messages sent</h3><p>Your sent messages will appear here.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page-section" id="profile">
+                <div class="page-intro"><h2>My Profile</h2><p>Manage your parent or guardian information.</p></div>
+                <div class="panel profile-panel">
+                    <div class="profile-avatar">ES</div>
+                    <form id="profileForm" class="profile-form">
+                        <div class="form-grid">
+                            <div><label>Full Name</label><input id="profileName" value="Elena Santos" required></div>
+                            <div><label>Email Address</label><input id="profileEmail" type="email" value="elena.santos@email.com" required></div>
+                            <div><label>Contact Number</label><input id="profilePhone" value="09XX XXX XXXX"></div>
+                            <div><label>Relationship to Student</label><input value="Parent / Guardian" disabled></div>
+                        </div>
+                        <button class="primary-button" type="submit">Save Changes</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page-section" id="settings">
+                <div class="page-intro"><h2>Settings</h2><p>Manage your account preferences and security.</p></div>
+                <div class="panel settings-panel">
+                    <div class="panel-header"><div><h3>Notification Preferences</h3><p>Choose which updates you want to receive.</p></div></div>
+                    <div class="setting-row"><div><strong>Email Notifications</strong><p>Receive important portal updates through email.</p></div><label class="switch"><input type="checkbox" id="emailNotifications" checked><span></span></label></div>
+                    <div class="setting-row"><div><strong>Attendance Alerts</strong><p>Receive notifications when your child enters or exits campus.</p></div><label class="switch"><input type="checkbox" id="attendanceAlerts" checked><span></span></label></div>
+                    <div class="setting-row"><div><strong>Message Notifications</strong><p>Receive notifications about messages and replies.</p></div><label class="switch"><input type="checkbox" id="messageNotifications" checked><span></span></label></div>
+                    <button class="primary-button" id="saveSettings">Save Preferences</button>
+                </div>
+
+                <div class="panel password-panel">
+                    <div class="panel-header"><div><h3><i class="fa-solid fa-lock"></i> Change Password</h3><p>Update your account password to keep it secure.</p></div></div>
+                    <form id="changePasswordForm" class="password-form">
+                        <div class="password-field">
+                            <label for="currentPassword">Current Password</label>
+                            <div class="password-input"><input type="password" id="currentPassword" placeholder="Enter current password" required><button type="button" class="toggle-password" data-target="currentPassword"><i class="fa-regular fa-eye"></i></button></div>
+                        </div>
+                        <div class="password-field">
+                            <label for="newPassword">New Password</label>
+                            <div class="password-input"><input type="password" id="newPassword" placeholder="Enter new password" required><button type="button" class="toggle-password" data-target="newPassword"><i class="fa-regular fa-eye"></i></button></div>
+                        </div>
+                        <div class="password-field">
+                            <label for="confirmPassword">Confirm New Password</label>
+                            <div class="password-input"><input type="password" id="confirmPassword" placeholder="Confirm new password" required><button type="button" class="toggle-password" data-target="confirmPassword"><i class="fa-regular fa-eye"></i></button></div>
+                        </div>
+                        <p class="password-hint">Your new password must contain at least 8 characters.</p>
+                        <button type="submit" class="primary-button"><i class="fa-solid fa-key"></i> Update Password</button>
+                        <p id="passwordFeedback" class="form-feedback"></p>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+    <div class="modal-box">
+        <div class="modal-icon"><i class="fa-solid fa-right-from-bracket"></i></div>
+        <h3>Logout Confirmation</h3>
+        <p>Are you sure you want to log out of your account?</p>
+        <div class="modal-actions">
+            <button class="secondary-button" id="cancelLogout">Cancel</button>
+            <button class="danger-button" id="confirmLogout">Yes, Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="parentdashboard.js"></script>
+</body>
+</html>

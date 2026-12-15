@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Status | OMSU</title>
+
+    <link rel="stylesheet" href="campus.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <a href="dash.html">
+                <img src="photo\logo.png" alt="OMSU Logo" class="school-logo">
+            </a>
+
+            <div>
+                <h2>OMSU</h2>
+                <small>Occidental Mindoro State University</small>
+            </div>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">BR</div>
+            <div>
+                <strong>Baby Rose Saron</strong>
+                <small>BSIT Student</small>
+            </div>
+        </div>
+
+        <p class="menu-label">STUDENT MENU</p>
+
+        <nav>
+
+            <a href="dash.html"> Overview</a>
+
+            <a href="scanner.html"> QR Attendance</a>
+
+            <a href="faceverification.html"> Face Verification</a>
+
+            <a href="attendancehistory.html"> Attendance History</a>
+
+            <a href="campus.html" class="active"> Campus Status</a>
+
+            <a href="schedule.html"> Class Schedule</a>
+
+            <a href="recentactivity.html"> Recent Activity</a>
+
+            <a href="notifications.html"> Notifications</a>
+
+            <a href="messages.html"> Messages</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <small>OMSU STUDENT PORTAL</small>
+            <a href="login.html">🚪 Log Out</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <strong>Campus Monitoring System</strong>
+                <p>Student Portal / Campus Status</p>
+            </div>
+
+            <div class="user-info">
+                <a href="notifications.html">🔔</a>
+
+                <div class="small-avatar">BR</div>
+
+                <div>
+                    <strong>Baby Rose Saron</strong>
+                    <p>BSIT Student</p>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <div class="heading-row">
+
+                <div>
+                    <span class="prototype">STUDENT PORTAL</span>
+
+                    <p class="eyebrow">CAMPUS MONITORING</p>
+
+                    <h1>Campus Status</h1>
+
+                    <p class="subtitle">
+                        Monitor your current location, campus access status,
+                        and attendance eligibility.
+                    </p>
+                </div>
+
+                <a href="dash.html" class="dashboard-link">
+                    ← Back to Dashboard
+                </a>
+
+            </div>
+
+
+            <!-- CONTENT GRID -->
+            <section class="layout">
+
+                <!-- LEFT COLUMN -->
+                <div class="map-card">
+
+                    <div class="map-toolbar">
+
+                        <div>
+                            <p class="map-label">CAMPUS LOCATION MAP</p>
+                            <p class="subtitle">
+                                View campus location and access gates
+                            </p>
+                        </div>
+
+                        <button type="button"
+                                class="map-button"
+                                id="checkLocationBtn">
+                            📍 Check My Location
+                        </button>
+
+                    </div>
+
+                    <!-- MAP -->
+                    <div id="campusMap"></div>
+
+                    <!-- MAP LEGEND -->
+                    <div class="map-legend">
+
+                        <span>
+                            <i class="legend-dot student-dot"></i>
+                            Student Location
+                        </span>
+
+                        <span>
+                            <i class="legend-dot campus-dot"></i>
+                            Campus Boundary
+                        </span>
+
+                        <span>
+                            <i class="legend-dot gate-dot"></i>
+                            Campus Gate
+                        </span>
+
+                    </div>
+
+                    <!-- GATES -->
+                    <div class="gate-buttons">
+
+                        <button type="button"
+                                class="gate-button"
+                                id="mainGateBtn">
+                            🚪 Main Gate
+                        </button>
+
+                        <button type="button"
+                                class="gate-button"
+                                id="otherGateBtn">
+                            🚪 Campus Entrance
+                        </button>
+
+                        <button type="button"
+                                class="refresh-button"
+                                id="refreshMapBtn">
+                            ↻ Refresh Map
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN -->
+                <div class="right-column">
+
+                    <!-- STATUS CARD -->
+                    <div class="status-card">
+
+                        <div class="status-heading">
+                            <p class="eyebrow">LIVE MONITORING</p>
+
+                            <span class="status-badge unknown"
+                                  id="campusStatusBadge">
+                                Monitoring
+                            </span>
+                        </div>
+
+                        <h2>Campus Access Status</h2>
+
+                        <p>
+                            Your campus access status is based on your
+                            current GPS location.
+                        </p>
+
+                        <div class="info-row">
+                            <span>Current Status</span>
+                            <strong id="campusStatus">
+                                Checking Location...
+                            </strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Current Location</span>
+                            <strong id="currentLocation">
+                                Waiting for GPS...
+                            </strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Last Location Update</span>
+                            <strong id="lastUpdate">
+                                Not yet updated
+                            </strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Attendance Access</span>
+                            <strong id="attendanceAccess">
+                                Pending Location
+                            </strong>
+                        </div>
+
+                        <div class="message-box" id="locationMessage">
+                            Please check your location to determine your
+                            campus access status.
+                        </div>
+
+                        <button type="button"
+                                class="primary-button"
+                                id="locationButton">
+                            Check Location
+                        </button>
+
+                    </div>
+
+
+                    <!-- CAMPUS RULE -->
+                    <div class="rule-card">
+
+                        <div class="rule-icon">📍</div>
+
+                        <div>
+                            <h3>Inside Campus</h3>
+
+                            <p>
+                                Your GPS location is within the campus
+                                boundary. Campus access is subject to
+                                university rules.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- OUTSIDE CAMPUS -->
+                    <div class="rule-card">
+
+                        <div class="rule-icon">🚫</div>
+
+                        <div>
+                            <h3>Outside Campus</h3>
+
+                            <p>
+                                Your GPS location is outside the campus
+                                boundary. Campus attendance access may
+                                be restricted.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!-- FACE VERIFICATION -->
+                    <div class="rule-card">
+
+                        <div class="rule-icon">🪪</div>
+
+                        <div>
+                            <h3>Face Verification</h3>
+
+                            <p>
+                                Complete face verification to support
+                                student identity confirmation.
+                            </p>
+
+                            <a href="faceverification.html"
+                               class="face-link">
+                                Go to Face Verification →
+                            </a>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- LEAFLET -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- YOUR SEPARATE JAVASCRIPT -->
+<script src="campus.js"></script>
+
+</body>
+</html>

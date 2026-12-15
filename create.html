@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | OMSU</title>
+    <link rel="stylesheet" href="create.css">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- LEFT SIDE -->
+    <section class="hero">
+
+        <a href="login.html" class="back-link">← Back to Login</a>
+
+        <div class="hero-content">
+
+            <img src="photo/logo.png"
+                 alt="OMSU Logo"
+                 class="school-logo">
+
+            <p class="university-name">
+                OCCIDENTAL MINDORO STATE UNIVERSITY
+            </p>
+
+            <h1>Join the<br>OMSU Community.</h1>
+
+            <p class="tagline">
+                Create your account and become part of our university community.
+            </p>
+
+            <p class="campus">Main Campus • Occidental Mindoro</p>
+
+        </div>
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+    <section class="form-side">
+
+        <div class="registration-card">
+
+            <p class="eyebrow">OMSU STUDENT PORTAL</p>
+
+            <h2>Create Your Account</h2>
+
+            <div class="notice">
+                Please complete all required information accurately.
+                Make sure your details match your official school records.
+            </div>
+
+            <form id="registrationForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" placeholder="Enter last name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="middleName">Middle Name</label>
+                        <input type="text" id="middleName" placeholder="Enter middle name">
+                    </div>
+
+                    <div class="field">
+                        <label for="studentNumber">Student Number *</label>
+                        <input type="text" id="studentNumber" placeholder="Enter student number" required>
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="course">Course *</label>
+                        <select id="course" required>
+                            <option value="">Select course</option>
+                            <option value="BSIT">BS Information Technology</option>
+                            <option value="BSCS">BS Computer Science</option>
+                            <option value="BSED">Bachelor of Secondary Education</option>
+                            <option value="BEED">Bachelor of Elementary Education</option>
+                            <option value="BSHM">BS Hospitality Management</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="yearLevel">Year Level *</label>
+                        <select id="yearLevel" required>
+                            <option value="">Select year</option>
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                            <option value="5th Year">5th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" placeholder="Create password" minlength="8" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="studentID">Upload Student ID *</label>
+                        <input type="file" id="studentID" accept="image/*,.pdf" required>
+                        <p class="file-help">Accepted formats: JPG, PNG, PDF.</p>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Create Account
+                </button>
+
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="footer-note">
+                Already have an account?
+                <a href="login.html">Log in here</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="register.js"></script>
+</body>
+</html>

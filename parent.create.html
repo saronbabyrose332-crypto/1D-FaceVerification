@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Create Account | OMSU</title>
+    <link rel="stylesheet" href="parent-create.css">
+</head>
+<body>
+
+<div class="page">
+
+    <!-- LEFT SIDE -->
+    <section class="hero">
+
+        <a href="parent-login.html" class="back-link">← Back to Login</a>
+
+        <div class="hero-content">
+
+            <img src="photo/logo.png"
+                 alt="OMSU Logo"
+                 class="school-logo">
+
+            <p class="university-name">
+                OCCIDENTAL MINDORO STATE UNIVERSITY
+            </p>
+
+            <h1>Join the<br>OMSU Community.</h1>
+
+            <p class="tagline">
+                Create your parent or guardian account to stay connected with your student's campus activities.
+            </p>
+
+            <p class="campus">Main Campus • Occidental Mindoro</p>
+
+        </div>
+    </section>
+
+
+    <!-- RIGHT SIDE -->
+    <section class="form-side">
+
+        <div class="registration-card">
+
+            <p class="eyebrow">OMSU PARENT PORTAL</p>
+
+            <h2>Create Parent Account</h2>
+
+            <div class="notice">
+                Please complete all required parent or guardian information accurately.
+                Make sure the student information matches official university records.
+            </div>
+
+            <form id="registrationForm">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" placeholder="Enter first name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" placeholder="Enter last name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="middleName">Middle Name</label>
+                        <input type="text" id="middleName" placeholder="Enter middle name">
+                    </div>
+
+                    <div class="field">
+                        <label for="contactNumber">Contact Number *</label>
+                        <input type="tel" id="contactNumber" placeholder="Enter contact number" required>
+                    </div>
+
+                    <div class="field full-width">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="studentNumber">Student Number *</label>
+                        <input type="text" id="studentNumber" placeholder="Enter student's ID number" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="relationship">Relationship to Student *</label>
+                        <select id="relationship" required>
+                            <option value="">Select relationship</option>
+                            <option value="Father">Father</option>
+                            <option value="Mother">Mother</option>
+                            <option value="Guardian">Guardian</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" placeholder="Create password" minlength="8" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Create Account
+                </button>
+
+                <p id="formMessage" class="form-message" aria-live="polite"></p>
+
+            </form>
+
+            <p class="footer-note">
+                Already have an account?
+                <a href="parent-login.html">Log in here</a>
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script src="parent-create.js"></script>
+</body>
+</html>

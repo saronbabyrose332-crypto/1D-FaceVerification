@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMSU Instructor Dashboard</title>
+
+    <link rel="stylesheet" href="instructordashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar" id="sidebar">
+
+        <!-- OMSU BRAND WITH OFFICIAL LOGO -->
+        <div class="brand">
+            <div class="brand-logo">
+                <img src="photo\logo.png"
+                     alt="Occidental Mindoro State University Official Logo">
+            </div>
+
+            <div class="brand-text">
+                <strong>OMSU</strong>
+                <small>Student Safety System</small>
+            </div>
+
+            <button class="close-sidebar" id="closeSidebar" type="button">
+                <i class="fa fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="menu-label">INSTRUCTOR MENU</div>
+
+        <nav class="navigation">
+            <button class="nav-link active" data-page="dashboard">
+                <i class="fa fa-gauge"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button class="nav-link" data-page="qrattendance">
+                <i class="fa fa-qrcode"></i>
+                <span>QR Attendance</span>
+            </button>
+
+            <button class="nav-link" data-page="attendance">
+                <i class="fa fa-calendar-check"></i>
+                <span>Attendance Records</span>
+            </button>
+
+            <button class="nav-link" data-page="students">
+                <i class="fa fa-users"></i>
+                <span>My Students</span>
+            </button>
+
+            <button class="nav-link" data-page="sections">
+                <i class="fa fa-layer-group"></i>
+                <span>Sections & Classes</span>
+            </button>
+
+            <button class="nav-link" data-page="reports">
+                <i class="fa fa-chart-column"></i>
+                <span>Attendance Reports</span>
+            </button>
+
+            <button class="nav-link" data-page="notifications">
+                <i class="fa fa-bell"></i>
+                <span>Notifications</span>
+                <span class="nav-count" id="notificationCount" hidden>0</span>
+            </button>
+        </nav>
+
+        <div class="menu-label">ACCOUNT</div>
+
+        <nav class="navigation">
+            <button class="nav-link" data-page="profile">
+                <i class="fa fa-user"></i>
+                <span>My Profile</span>
+            </button>
+
+            <button class="nav-link" data-page="settings">
+                <i class="fa fa-gear"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button class="nav-link logout" id="logoutBtn">
+                <i class="fa fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+
+            <small class="sidebar-footer">
+                Occidental Mindoro State University
+            </small>
+        </div>
+
+    </aside>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main class="main">
+
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <div class="top-heading">
+                <strong id="pageHeading">Dashboard</strong>
+                <small>Occidental Mindoro State University</small>
+            </div>
+
+            <div class="top-actions">
+                <button class="top-icon" data-go="notifications">
+                    <i class="fa fa-bell"></i>
+                    <span class="top-count" id="topNotificationCount" hidden>0</span>
+                </button>
+
+                <div class="user-chip">
+                    <div class="user-avatar" id="topAvatar">I</div>
+                    <div>
+                        <strong id="topInstructorName">Instructor</strong>
+                        <small>Instructor Account</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="page-intro">
+                    <div>
+                        <h1>Instructor Dashboard</h1>
+                        <p>Monitor your students, manage attendance, and generate class QR codes.</p>
+                    </div>
+                    <div class="date-display" id="todayDate"></div>
+                </div>
+
+                <div class="welcome-panel">
+                    <div>
+                        <span class="eyebrow">INSTRUCTOR PORTAL</span>
+                        <h2>Welcome, <span id="welcomeName">Instructor</span>!</h2>
+                        <p>Manage your classes and monitor student attendance.</p>
+                    </div>
+                    <i class="fa fa-chalkboard-user welcome-icon"></i>
+                </div>
+
+                <div class="stat-grid">
+                    <article class="stat-card">
+                        <div class="stat-icon blue"><i class="fa fa-users"></i></div>
+                        <span>Total Students</span>
+                        <h3 id="totalStudents">0</h3>
+                        <small>Students in your available records</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon green"><i class="fa fa-user-check"></i></div>
+                        <span>Present Today</span>
+                        <h3 id="presentCount">0</h3>
+                        <small>Official attendance records</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon yellow"><i class="fa fa-clock"></i></div>
+                        <span>Late Today</span>
+                        <h3 id="lateCount">0</h3>
+                        <small>Based on recorded status</small>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon red"><i class="fa fa-user-xmark"></i></div>
+                        <span>Absent Today</span>
+                        <h3 id="absentCount">0</h3>
+                        <small>Based on recorded status</small>
+                    </article>
+                </div>
+
+                <div class="stat-grid two-stats">
+                    <article class="stat-card">
+                        <div class="stat-icon pink"><i class="fa fa-venus"></i></div>
+                        <span>Female Present</span>
+                        <h3 id="femalePresent">0</h3>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-icon blue"><i class="fa fa-mars"></i></div>
+                        <span>Male Present</span>
+                        <h3 id="malePresent">0</h3>
+                    </article>
+                </div>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Today's Attendance</h3>
+                            <p>Latest attendance records from your classes.</p>
+                        </div>
+                        <button class="text-button" data-go="attendance">View All</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Student ID</th>
+                                    <th>Section</th>
+                                    <th>Sex</th>
+                                    <th>Time In</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardAttendance"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>My Class Sections</h3>
+                            <p>Student distribution by campus, course, year, and section.</p>
+                        </div>
+                        <button class="text-button" data-go="sections">View Sections</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Campus</th>
+                                    <th>Course</th>
+                                    <th>Year</th>
+                                    <th>Section</th>
+                                    <th>Students</th>
+                                    <th>Female</th>
+                                    <th>Male</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboardSections"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- QR ATTENDANCE -->
+            <section class="page" id="qrattendance">
+
+                <div class="page-intro">
+                    <div>
+                        <h1>QR Code Attendance</h1>
+                        <p>Generate a unique QR code for a class attendance session.</p>
+                    </div>
+                </div>
+
+                <div class="two-column qr-layout">
+
+                    <article class="panel">
+                        <div class="panel-heading">
+                            <h3>Class Session Setup</h3>
+                        </div>
+
+                        <form id="sessionForm" class="form-grid">
+
+                            <label>
+                                Campus
+                                <select id="sessionCampus" required>
+                                    <option value="">Select Campus</option>
+                                    <option>Mamburao</option>
+                                    <option>San Jose</option>
+                                    <option>Sablayan</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Course
+                                <select id="sessionCourse" required>
+                                    <option value="">Select campus first</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Year Level
+                                <select id="sessionYear" required>
+                                    <option value="">Select Year</option>
+                                    <option>1st Year</option>
+                                    <option>2nd Year</option>
+                                    <option>3rd Year</option>
+                                    <option>4th Year</option>
+                                </select>
+                            </label>
+
+                            <label>
+                                Section
+                                <select id="sessionSection" required>
+                                    <option value="">Select Section</option>
+                                </select>
+                            </label>
+
+                            <label class="full">
+                                Subject / Class Name
+                                <input type="text" id="sessionSubject"
+                                    placeholder="Example: Web Systems and Technologies" required>
+                            </label>
+
+                            <label>
+                                Attendance Start Time
+                                <input type="time" id="sessionStartTime" required>
+                            </label>
+
+                            <label>
+                                Grace Period (minutes)
+                                <input type="number" id="graceMinutes"
+                                    min="0" max="60" value="5" required>
+                            </label>
+
+                            <label>
+                                Session Duration
+                                <select id="sessionDuration">
+                                    <option value="60">60 minutes</option>
+                                    <option value="90">90 minutes</option>
+                                    <option value="120">120 minutes</option>
+                                    <option value="180">180 minutes</option>
+                                    <option value="0">Manual closing</option>
+                                </select>
+                            </label>
+
+                            <div class="button-row full">
+                                <button class="primary-button" type="submit" id="generateQRButton">
+                                    <i class="fa fa-qrcode"></i> Generate QR Code
+                                </button>
+
+                                <button class="danger-button" type="button"
+                                    id="endSessionButton" disabled>
+                                    <i class="fa fa-stop"></i> End Session
+                                </button>
+                            </div>
+
+                        </form>
+                    </article>
+
+                    <article class="panel qr-panel">
+                        <div class="panel-heading"><h3>Class QR Code</h3></div>
+
+                        <div class="qr-display" id="qrDisplay">
+                            <div class="empty-state">
+                                <i class="fa fa-qrcode"></i>
+                                <p>Your QR code will appear here.</p>
+                            </div>
+                        </div>
+
+                        <div class="session-status" id="sessionStatus">
+                            <span class="status-dot"></span>
+                            No active session
+                        </div>
+
+                        <div class="info-list">
+                            <div><span>Subject</span><strong id="detailSubject">—</strong></div>
+                            <div><span>Section</span><strong id="detailSection">—</strong></div>
+                            <div><span>Started</span><strong id="detailStart">—</strong></div>
+                            <div><span>Session ID</span><strong id="detailSessionId">—</strong></div>
+                            <div><span>Time Remaining</span><strong id="sessionRemaining">—</strong></div>
+                        </div>
+
+                        <p class="helper-text">
+                            This creates a browser-based demo QR session.
+                            Server-side validation is required to save official attendance.
+                        </p>
+
+                        <button class="secondary-button full-button" id="downloadQR" disabled>
+                            <i class="fa fa-download"></i> Download QR Code
+                        </button>
+                    </article>
+
+                </div>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <h3>Live Class Attendance</h3>
+                        <span class="status-pill neutral">LIVE VIEW</span>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Student ID</th>
+                                    <th>Sex</th>
+                                    <th>Section</th>
+                                    <th>Time In</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="liveAttendance"></tbody>
+                        </table>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- ATTENDANCE RECORDS -->
+            <section class="page" id="attendance">
+                <div class="page-intro">
+                    <div>
+                        <h1>Attendance Records</h1>
+                        <p>Filter recorded attendance by student and class details.</p>
+                    </div>
+                    <button class="primary-button" id="exportAttendance">
+                        <i class="fa fa-file-export"></i> Export CSV
+                    </button>
+                </div>
+
+                <article class="panel">
+                    <div class="filter-row">
+                        <input type="search" id="attendanceSearch" placeholder="Search student name or ID...">
+                        <input type="date" id="attendanceDate">
+
+                        <select id="attendanceCampus">
+                            <option value="">All Campuses</option>
+                            <option>Mamburao</option>
+                            <option>San Jose</option>
+                            <option>Sablayan</option>
+                        </select>
+
+                        <select id="attendanceCourse"><option value="">All Courses</option></select>
+
+                        <select id="attendanceYear">
+                            <option value="">All Years</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+
+                        <select id="attendanceSection"><option value="">All Sections</option></select>
+
+                        <select id="attendanceSex">
+                            <option value="">Male & Female</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                        </select>
+
+                        <select id="attendanceStatus">
+                            <option value="">All Status</option>
+                            <option>Present</option>
+                            <option>Late</option>
+                            <option>Absent</option>
+                        </select>
+                    </div>
+
+                    <div class="gender-tabs">
+                        <button class="gender-tab active" data-gender="All">All Students</button>
+                        <button class="gender-tab" data-gender="Female"><i class="fa fa-venus"></i> Female</button>
+                        <button class="gender-tab" data-gender="Male"><i class="fa fa-mars"></i> Male</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Student Name</th><th>Student ID</th>
+                                    <th>Campus</th><th>Course</th><th>Year</th>
+                                    <th>Section</th><th>Sex</th><th>Date</th>
+                                    <th>Time In</th><th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- MY STUDENTS -->
+            <section class="page" id="students">
+                <div class="page-intro">
+                    <div>
+                        <h1>My Students</h1>
+                        <p>Registered students, arranged alphabetically.</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="filter-row">
+                        <input type="search" id="studentSearch" placeholder="Search student name or ID...">
+
+                        <select id="studentCampus">
+                            <option value="">All Campuses</option>
+                            <option>Mamburao</option>
+                            <option>San Jose</option>
+                            <option>Sablayan</option>
+                        </select>
+
+                        <select id="studentCourse"><option value="">All Courses</option></select>
+
+                        <select id="studentYear">
+                            <option value="">All Years</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+
+                        <select id="studentSection"><option value="">All Sections</option></select>
+
+                        <select id="studentSex">
+                            <option value="">Male & Female</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                        </select>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>#</th><th>Student Name</th><th>Student ID</th>
+                                    <th>Campus</th><th>Course</th><th>Year</th>
+                                    <th>Section</th><th>Sex</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- SECTIONS -->
+            <section class="page" id="sections">
+                <div class="page-intro">
+                    <div>
+                        <h1>Sections & Classes</h1>
+                        <p>Student counts for each campus, course, year level, and section.</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="filter-row">
+                        <input type="search" id="sectionSearch"
+                            placeholder="Search campus, course, year, or section...">
+
+                        <select id="sectionCampus">
+                            <option value="">All Campuses</option>
+                            <option>Mamburao</option>
+                            <option>San Jose</option>
+                            <option>Sablayan</option>
+                        </select>
+
+                        <select id="sectionCourse"><option value="">All Courses</option></select>
+
+                        <select id="sectionYear">
+                            <option value="">All Years</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+
+                        <select id="sectionFilter"><option value="">All Sections</option></select>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Campus</th><th>Course</th><th>Year</th>
+                                    <th>Section</th><th>Total Students</th>
+                                    <th>Female</th><th>Male</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sectionsTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- REPORTS -->
+            <section class="page" id="reports">
+                <div class="page-intro">
+                    <div>
+                        <h1>Attendance Reports</h1>
+                        <p>Generate daily, weekly, and monthly summaries from available records.</p>
+                    </div>
+                </div>
+
+                <article class="panel">
+                    <div class="filter-row">
+                        <select id="reportPeriod">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+
+                        <input type="date" id="reportDate">
+
+                        <select id="reportCampus">
+                            <option value="">All Campuses</option>
+                            <option>Mamburao</option>
+                            <option>San Jose</option>
+                            <option>Sablayan</option>
+                        </select>
+
+                        <select id="reportCourse"><option value="">All Courses</option></select>
+
+                        <select id="reportYear">
+                            <option value="">All Years</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+
+                        <select id="reportSection"><option value="">All Sections</option></select>
+
+                        <button class="primary-button" id="generateReport">Generate</button>
+                        <button class="secondary-button" id="exportReport">Export CSV</button>
+                    </div>
+
+                    <div class="stat-grid report-stats">
+                        <article class="stat-card"><span>Total Records</span><h3 id="reportTotal">0</h3></article>
+                        <article class="stat-card"><span>Present</span><h3 id="reportPresent">0</h3></article>
+                        <article class="stat-card"><span>Late</span><h3 id="reportLate">0</h3></article>
+                        <article class="stat-card"><span>Absent</span><h3 id="reportAbsent">0</h3></article>
+                    </div>
+
+                    <div class="gender-report">
+                        <div>Female Present <strong id="reportFemale">0</strong></div>
+                        <div>Male Present <strong id="reportMale">0</strong></div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th><th>Student ID</th>
+                                    <th>Section</th><th>Sex</th><th>Date</th>
+                                    <th>Time In</th><th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportTable"></tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="page" id="notifications">
+                <div class="page-intro">
+                    <div>
+                        <h1>Notifications</h1>
+                        <p>Updates about student attendance and class activities.</p>
+                    </div>
+                    <button class="secondary-button" id="markAllRead">Mark All as Read</button>
+                </div>
+
+                <article class="panel">
+                    <div id="notificationList" class="notification-list"></div>
+                </article>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page" id="profile">
+                <div class="page-intro">
+                    <div>
+                        <h1>My Profile</h1>
+                        <p>Manage your instructor account information.</p>
+                    </div>
+                </div>
+
+                <article class="panel form-panel">
+                    <form id="profileForm" class="form-grid">
+                        <label>
+                            Full Name
+                            <input type="text" id="instructorName" required>
+                        </label>
+
+                        <label>
+                            Email Address
+                            <input type="email" id="instructorEmail">
+                        </label>
+
+                        <label>
+                            Contact Number
+                            <input type="tel" id="instructorPhone">
+                        </label>
+
+                        <label>
+                            Campus
+                            <select id="instructorCampus">
+                                <option>Mamburao</option>
+                                <option>San Jose</option>
+                                <option>Sablayan</option>
+                            </select>
+                        </label>
+
+                        <div class="full">
+                            <button class="primary-button" type="submit">Save Profile</button>
+                        </div>
+                    </form>
+                </article>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page" id="settings">
+                <div class="page-intro">
+                    <div>
+                        <h1>Settings</h1>
+                        <p>Manage your instructor account preferences.</p>
+                    </div>
+                </div>
+
+                <article class="panel form-panel">
+                    <h3>Change Password</h3>
+
+                    <form id="passwordForm">
+                        <label>
+                            Current Password
+                            <input type="password" id="currentPassword" required>
+                        </label>
+
+                        <label>
+                            New Password
+                            <input type="password" id="newPassword" minlength="8" required>
+                        </label>
+
+                        <label>
+                            Confirm New Password
+                            <input type="password" id="confirmPassword" required>
+                        </label>
+
+                        <div class="full">
+                            <button class="primary-button" type="submit">Update Password</button>
+                        </div>
+                    </form>
+
+                    <p class="helper-text">
+                        Password changes must be handled by your authenticated account backend.
+                    </p>
+                </article>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            Occidental Mindoro State University · Instructor Portal
+        </footer>
+
+    </main>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal" id="logoutModal" aria-hidden="true">
+    <div class="modal-box">
+        <div class="modal-heading">
+            <h3>Confirm Logout</h3>
+            <button class="icon-close" data-close="logoutModal">&times;</button>
+        </div>
+
+        <p>Are you sure you want to logout?</p>
+
+        <div class="button-row">
+            <button class="secondary-button" data-close="logoutModal">Cancel</button>
+            <button class="danger-button" id="confirmLogout">Logout</button>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="instructordashboard.js"></script>
+</body>
+</html>

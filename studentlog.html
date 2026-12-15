@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMSU | Login</title>
+    <link rel="stylesheet" href="studentlog.css">
+</head>
+<body>
+
+<div class="login-page">
+
+    <!-- BACK TO HOME -->
+    <a href="./index.html" class="back-home">
+        ← Back to Home
+    </a>
+
+    <div class="login-card">
+
+        <div class="logo">OMSU</div>
+
+        <h1>Welcome Back!</h1>
+        <p class="subtitle">
+            Student Safety & Access Control
+        </p>
+
+        <form id="loginForm">
+
+            <!-- ACCOUNT TYPE -->
+            <label for="role">Select Account Type</label>
+            <select id="role" name="role" required>
+                <option value="student">Student</option>
+                <option value="parent">Parent / Guardian</option>
+                <option value="teacher">Instructor / Teacher</option>
+                <option value="admin">Administrator</option>
+            </select>
+
+            <!-- ACCOUNT ID -->
+            <label id="idLabel" for="loginId">
+                Student ID or Email
+            </label>
+
+            <input
+                type="text"
+                id="loginId"
+                name="loginId"
+                placeholder="Enter Student ID or Email"
+                required
+            >
+
+            <!-- PASSWORD -->
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter Password"
+                required
+            >
+
+            <!-- INSTRUCTOR CODE -->
+            <div id="instructorField" class="hidden">
+                <label for="instructorCode">
+                    Instructor Access Code
+                </label>
+
+                <input
+                    type="password"
+                    id="instructorCode"
+                    name="instructorCode"
+                    placeholder="Enter Instructor Access Code"
+                >
+            </div>
+
+            <button type="submit" class="login-button">
+                LOG IN →
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <!-- CREATE ACCOUNT -->
+        <div class="register-area" id="registerArea">
+            <p>Don't have an account?</p>
+
+            <a href="./register.html?role=student" id="registerLink">
+                Create New Account
+            </a>
+        </div>
+
+        <div class="bottom-links">
+            <a href="./index.html">Home</a>
+            <span> | </span>
+            <a href="./register.html">Register</a>
+        </div>
+
+    </div>
+</div>
+
+<script src="assets/js/login.js"></script>
+
+</body>
+</html>

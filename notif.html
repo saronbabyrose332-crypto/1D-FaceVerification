@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMSU Parent Portal | Notifications</title>
+    <link rel="stylesheet" href="notif.css">
+</head>
+<body>
+
+<div class="portal">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <img src="photo/logo.png" alt="OMSU Logo" class="logo">
+            <div>
+                <h2>OMSU</h2>
+                <p>Student Safety & Access Control</p>
+            </div>
+        </div>
+
+        <div class="profile">
+            <div class="profile-avatar">ES</div>
+            <div class="profile-info">
+                <h4>Elena Santos</h4>
+                <p>Parent / Guardian</p>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+            <a href="parentdashboarad.html">
+                <span class="nav-icon">▦</span> Overview
+            </a>
+
+            <a href="attensumpar.html">
+                <span class="nav-icon">▤</span> Attendance Summary
+            </a>
+
+            <a href="classsche.html">
+                <span class="nav-icon">▦</span> Class Schedule
+            </a>
+
+            <a href="verifact.html">
+                <span class="nav-icon">♧</span> Verification Activity
+            </a>
+
+            <a href="notif.html" class="active">
+                <span class="nav-icon">♧</span> Notifications
+                <span class="active-dot"></span>
+            </a>
+
+            <a href="mess.html">
+                <span class="nav-icon">▤</span> Messages
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="session">
+                
+                <div>
+                    
+                </div>
+            </div>
+
+            <button class="logout-btn" id="logoutBtn">
+                <span>⇥</span> Log out
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Parent / Guardian Portal / <strong>Notifications</strong>
+            </div>
+
+            <div class="top-right">
+
+                <button class="bell-btn" id="bellBtn" title="Notifications">
+                    ♧
+                    <span class="bell-dot" id="bellDot"></span>
+                </button>
+
+                <div class="top-profile">
+                    <div class="top-avatar">E</div>
+                    <div>
+                        <h4>Elena Santos</h4>
+                        <p>Parent / Guardian</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="content">
+
+            <div class="content-top">
+                
+                <a href="parentdashboard.html" class="back-link">← Dashboard</a>
+            </div>
+
+            <div class="page-heading">
+                <p class="eyebrow">PORTAL UPDATES</p>
+                <h1>Notifications</h1>
+                <p class="subtitle" id="notificationSubtitle">
+                    3 unread notifications · Portal announcements
+                </p>
+            </div>
+
+            <!-- NOTIFICATION CONTROLS -->
+            <div class="notification-toolbar">
+
+                <div>
+                    <h3>Recent Notifications</h3>
+                    <p>Stay updated with your student's activities.</p>
+                </div>
+
+                <button id="markAllReadBtn" class="mark-all-btn">
+                    Mark all as read
+                </button>
+
+            </div>
+
+            <!-- NOTIFICATION LIST -->
+            <div class="notification-container" id="notificationContainer">
+
+                <!-- JS RENDERS NOTIFICATIONS HERE -->
+
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">✓</div>
+                <h3>You're all caught up!</h3>
+                <p>No notifications available.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- NOTIFICATION DETAIL MODAL -->
+<div class="modal-overlay" id="notificationModal">
+
+    <div class="notification-modal">
+
+        <button class="close-modal" id="closeNotificationModal">×</button>
+
+        <div class="modal-notification-icon" id="modalIcon">♧</div>
+
+        <span class="modal-category" id="modalCategory">
+            Announcement
+        </span>
+
+        <h2 id="modalTitle">Notification Title</h2>
+
+        <p class="modal-date" id="modalDate">Date</p>
+
+        <div class="modal-message" id="modalMessage">
+            Notification message
+        </div>
+
+        <div class="modal-footer">
+            <button class="modal-close-btn" id="modalCloseBtn">
+                Close
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+
+    <div class="logout-modal">
+
+        <div class="logout-icon">⇥</div>
+
+        <h2>Log out?</h2>
+
+        <p>
+            Are you sure you want to log out from your
+            Parent / Guardian Portal?
+        </p>
+
+        <div class="modal-actions">
+            <button class="cancel-btn" id="cancelLogout">Cancel</button>
+            <button class="confirm-btn" id="confirmLogout">Yes, Log out</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="notifications.js"></script>
+</body>
+</html>

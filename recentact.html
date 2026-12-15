@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Activity | OMSU</title>
+    <link rel="stylesheet" href="recentact.css">
+    <script src="recentact.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="photo/logo.png" alt="OMSU Logo" class="school-logo">
+            <div>
+                <h2>OMSU</h2>
+                <small>Student Safety & Access Control</small>
+            </div>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">MA</div>
+            <div>
+                <strong>Maria A. Santos</strong>
+                <small>BSIT 1D · 2024-00102</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="dash.html"><span>▦</span> Overview</a>
+            <a href="scanner.html"><span>▣</span> QR Attendance</a>
+            <a href="faceverification.html"><span>♙</span> Face Verification</a>
+            <a href="attendance.html"><span>▤</span> Attendance History</a>
+            <a href="campus.html"><span>◫</span> Campus Status</a>
+            <a href="schedule.html"><span>▣</span> Class Schedule</a>
+            <a href="recentact.html" class="active"><span>◷</span> Recent Activity</a>
+            <a href="notifications.html"><span>♧</span> Notifications</a>
+            <a href="messages.html"><span>▤</span> Messages</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="session-info">
+                <div>
+                  
+                </div>
+            </div>
+            <button type="button" class="logout-button" id="logoutButton">
+                <span>⇥</span> Log out
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                Student Portal / <strong>Recent Activity</strong>
+            </div>
+
+            <div class="topbar-right">
+                <div class="notification-wrap">
+                    <button class="notification-button" id="notificationButton"
+                            type="button" aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="notification-popup" id="notificationPopup" hidden>
+                        <h3>Notifications</h3>
+                        <p>You are viewing your recent activity records.</p>
+                        <a href="notifications.html">View all notifications</a>
+                    </div>
+                </div>
+
+                <div class="top-user">
+                    <div class="top-avatar">M</div>
+                    <div>
+                        <strong>Maria A. Santos</strong>
+                        <small>BSIT 1D · 2024-00102</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <div class="heading-top">
+                <a href="dashboard.html" class="dashboard-link">← Dashboard</a>
+            </div>
+
+            <div class="page-heading">
+                <p class="eyebrow">ACCOUNT ACTIVITY</p>
+                <h1>Recent Activity</h1>
+                <p class="subtitle">
+                    A secure audit trail of your latest portal actions.
+                </p>
+            </div>
+
+            <!-- ACTIVITY TOOLS -->
+            <div class="activity-tools">
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="search" id="searchInput"
+                           placeholder="Search activity..." aria-label="Search activity">
+                </div>
+
+                <select id="filterSelect" aria-label="Filter activities">
+                    <option value="all">All activities</option>
+                    <option value="security">Security</option>
+                    <option value="campus">Campus</option>
+                    <option value="attendance">Attendance</option>
+                </select>
+
+                <button type="button" class="refresh-button" id="refreshButton">
+                    ↻ Refresh
+                </button>
+            </div>
+
+            <div class="activity-summary">
+                <span id="totalCount">4 activities</span>
+                <span id="lastUpdated">Showing recent records</span>
+            </div>
+
+            <!-- ACTIVITY LIST -->
+            <div class="activity-card">
+                <div id="activityList">
+
+                    <button class="activity-item" type="button"
+                            data-category="security" data-id="1">
+                        <span class="activity-icon security-icon">♙</span>
+                        <span class="activity-text">
+                            <strong>Face verification successful</strong>
+                            <small>Maria Santos · Today, 7:45 AM</small>
+                        </span>
+                        <span class="activity-arrow">›</span>
+                    </button>
+
+                    <button class="activity-item" type="button"
+                            data-category="campus" data-id="2">
+                        <span class="activity-icon campus-icon">◫</span>
+                        <span class="activity-text">
+                            <strong>Campus entry recorded</strong>
+                            <small>Main Entrance · Today, 7:42 AM</small>
+                        </span>
+                        <span class="activity-arrow">›</span>
+                    </button>
+
+                    <button class="activity-item" type="button"
+                            data-category="campus" data-id="3">
+                        <span class="activity-icon campus-icon">◷</span>
+                        <span class="activity-text">
+                            <strong>Campus exit recorded</strong>
+                            <small>East Gate · Yesterday, 3:10 PM</small>
+                        </span>
+                        <span class="activity-arrow">›</span>
+                    </button>
+
+                    <button class="activity-item" type="button"
+                            data-category="security" data-id="4">
+                        <span class="activity-icon security-icon">♢</span>
+                        <span class="activity-text">
+                            <strong>Secure session recognized</strong>
+                            <small>Account Portal · Yesterday, 7:30 AM</small>
+                        </span>
+                        <span class="activity-arrow">›</span>
+                    </button>
+
+                </div>
+
+                <div class="empty-message" id="emptyMessage" hidden>
+                    <span>⌕</span>
+                    <strong>No activities found</strong>
+                    <small>Try another search term or filter.</small>
+                </div>
+            </div>
+
+            <p class="page-note">
+                <span>ⓘ</span>
+                Activity records shown here are sample data for the prototype.
+            </p>
+        </section>
+    </main>
+</div>
+
+<!-- ACTIVITY DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal" hidden>
+    <div class="modal">
+        <button type="button" class="modal-close" id="closeDetailsModal"
+                aria-label="Close">×</button>
+        <p class="modal-eyebrow">ACTIVITY DETAILS</p>
+        <h2 id="detailTitle">Activity</h2>
+        <p class="modal-description" id="detailDescription">
+            Activity information.
+        </p>
+
+        <div class="detail-row">
+            <span>Category</span>
+            <strong id="detailCategory">Security</strong>
+        </div>
+        <div class="detail-row">
+            <span>Date and time</span>
+            <strong id="detailTime">Today</strong>
+        </div>
+        <div class="detail-row">
+            <span>Account</span>
+            <strong>Maria A. Santos</strong>
+        </div>
+        <div class="detail-row">
+            <span>Student ID</span>
+            <strong>2024-00102</strong>
+        </div>
+
+        <button type="button" class="modal-primary" id="closeDetailsButton">
+            Close
+        </button>
+    </div>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal" hidden>
+    <div class="modal logout-modal">
+        <div class="logout-icon">⇥</div>
+        <h2>Log out?</h2>
+        <p>Are you sure you want to log out of your student account?</p>
+        <div class="modal-actions">
+            <button type="button" class="cancel-button" id="cancelLogout">
+                Cancel
+            </button>
+            <button type="button" class="confirm-button" id="confirmLogout">
+                Yes, log out
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>OMSU Parent Portal | Class Schedule</title>
+
+    <link rel="stylesheet" href="classsche.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo-container">
+            <img src="photo/logo.png" alt="OMSU Logo" class="logo">
+            <div>
+                <h2>OMSU</h2>
+                <p>Student Safety & Access Control</p>
+            </div>
+        </div>
+
+        <div class="parent-profile">
+            <div class="profile-circle">ES</div>
+            <div>
+                <h4>Elena Santos</h4>
+                <p>Parent / Guardian</p>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav class="sidebar-menu">
+            <a href="parentdashboard.html">
+                <span>▦</span> Overview
+            </a>
+
+            <a href="attendance-summary.html">
+                <span>▤</span> Attendance Summary
+            </a>
+
+            <a href="class-schedule.html" class="active">
+                <span>▣</span> Class Schedule
+            </a>
+
+            <a href="verification-activity.html">
+                <span>♧</span> Verification Activity
+            </a>
+
+            <a href="notifications.html">
+                <span>♧</span> Notifications
+            </a>
+
+            <a href="messages.html">
+                <span>▤</span> Messages
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            
+            </p>
+
+            <button class="logout-btn" id="logoutBtn">
+                ⇥ Log out
+            </button>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <div class="breadcrumb">
+                Parent / Guardian Portal / <strong>Class Schedule</strong>
+            </div>
+
+            <div class="topbar-right">
+                <button class="notification-btn" id="notificationBtn">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="top-profile">
+                    <div class="top-profile-circle">ES</div>
+                    <div>
+                        <h4>Elena Santos</h4>
+                        <p>Parent / Guardian</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <section class="content">
+
+            <div class="page-top">
+                <span class="sample-label">PROTOTYPE · SAMPLE DATA</span>
+
+                <a href="parentdashboard.html" class="dashboard-link">
+                    ← Dashboard
+                </a>
+            </div>
+
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">CHILD'S SCHEDULE</p>
+                    <h1 id="studentTitle">
+                        Maria Angela Santos's Class Schedule
+                    </h1>
+                    <p class="subtitle">
+                        Sample assigned classes for the selected child.
+                    </p>
+                </div>
+
+                <div class="student-selector">
+                    <select id="studentSelect">
+                        <option value="Maria Angela Santos">
+                            Maria Angela Santos
+                        </option>
+                        <option value="John Michael Santos">
+                            John Michael Santos
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- COURSE INFORMATION -->
+            <div class="course-card">
+
+                <div class="course-info">
+                    <p>COURSE</p>
+                    <strong>Bachelor of Science in Information Technology</strong>
+                </div>
+
+                <div class="course-info">
+                    <p>YEAR & SECTION</p>
+                    <strong>1D</strong>
+                </div>
+
+                <div class="course-info">
+                    <p>ROOMS</p>
+                    <strong>EQ102, MOR101, MOR201</strong>
+                </div>
+
+                <div class="course-info">
+                    <p>ADVISER</p>
+                    <strong>Ms. Clarance Amayan III</strong>
+                </div>
+
+            </div>
+
+            <!-- SCHEDULE TABLE -->
+            <div class="schedule-card">
+
+                <div class="schedule-notice">
+                    <div class="notice-icon">▣</div>
+                    <div>
+                        <strong>Registered schedule · First Semester, A.Y. 2026-2027</strong>
+                        <p>
+                            This schedule is based on the student's officially enrolled
+                            courses and section.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="table-controls">
+                    <div>
+                        <h2>Weekly Class Schedule</h2>
+                        <p>View the student's assigned classes and room details.</p>
+                    </div>
+
+                    <input
+                        type="text"
+                        id="searchSchedule"
+                        placeholder="Search subject, day, room..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table id="scheduleTable">
+
+                        <thead>
+                            <tr>
+                                <th>DAY</th>
+                                <th>TIME</th>
+                                <th>FACULTY</th>
+                                <th>SUBJECT</th>
+                                <th>UNITS</th>
+                                <th>CODE</th>
+                                <th>HOURS</th>
+                                <th>TYPE</th>
+                                <th>ROOM</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="scheduleBody">
+
+                            <tr>
+                                <td>Monday / Tuesday</td>
+                                <td>Mon 1:00–2:00 PM (F2F)<br>Tue 8:00–10:00 AM (OL)</td>
+                                <td>Ms. Rachelle Mallorca</td>
+                                <td><strong>Understanding the Self</strong></td>
+                                <td>3</td>
+                                <td>GE1102</td>
+                                <td>3</td>
+                                <td><span class="type lec">LEC</span></td>
+                                <td>MOR101</td>
+                            </tr>
+
+                            <tr>
+                                <td>Monday</td>
+                                <td>2:00–5:00 PM</td>
+                                <td>Mr. Mark Leonel Falla</td>
+                                <td><strong>National Service Training Program 1</strong></td>
+                                <td>3</td>
+                                <td>NSTP1</td>
+                                <td>3</td>
+                                <td><span class="type lec">LEC</span></td>
+                                <td>Ground</td>
+                            </tr>
+
+                            <tr>
+                                <td>Monday</td>
+                                <td>5:30–7:30 PM (Online)</td>
+                                <td>Ms. Ma. Elaine Balbas</td>
+                                <td><strong>Information Technology Fundamentals</strong></td>
+                                <td>3</td>
+                                <td>CC1103</td>
+                                <td>3</td>
+                                <td><span class="type lec">LEC</span></td>
+                                <td>MOR205</td>
+                            </tr>
+
+                            <tr>
+                                <td>Tuesday</td>
+                                <td>7:00–8:00 AM (F2F)<br>10:00 AM–12:00 NN (OL)</td>
+                                <td>Ms. Rachelle Mallorca</td>
+                                <td><strong>Filipino 1 – Kontekstuwalisadong Komunikasyon sa Filipino</strong></td>
+                                <td>3</td>
+                                <td>GE1101</td>
+                                <td>3</td>
+                                <td><span class="type lec">LEC</span></td>
+                                <td>EQ102</td>
+                            </tr>
+
+                            <tr>
+                                <td>Thursday</td>
+                                <td>7:00–10:00 AM</td>
+                                <td>Ms. Honey Len Ragon</td>
+                                <td><strong>Computer Programming 1</strong></td>
+                                <td>1</td>
+                                <td>CC1102</td>
+                                <td>3</td>
+                                <td><span class="type lab">LAB</span></td>
+                                <td>Computer Lab 1</td>
+                            </tr>
+
+                            <tr>
+                                <td>Thursday</td>
+                                <td>10:00 AM–12:00 NN</td>
+                                <td>Ms. Honey Len Ragon</td>
+                                <td><strong>Computer Programming 1</strong></td>
+                                <td>2</td>
+                                <td>CC1102</td>
+                                <td>2</td>
+                                <td><span class="type lec">LEC</span></td>
+                                <td>MOR201</td>
+                            </tr>
+
+                            <tr>
+                                <td>Thursday</td>
+                                <td>3:00–5:00 PM</td>
+                                <td>Ms. Rose Ann Inonzo</td>
+                                <td><strong>Web Systems and Technology</strong></td>
+                                <td>2</td>
+                                <td>PL1101</td>
+                                <td>2</td>
+                                <td><span class="type lec">LEC</span></td>
+                                <td>MOR201</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <p id="resultCount">Showing 7 class schedules</p>
+
+                    <button id="resetSearch" class="reset-btn">
+                        Reset Search
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+
+    <div class="modal">
+        <div class="modal-icon">!</div>
+
+        <h2>Confirm Logout</h2>
+        <p>Are you sure you want to log out of your parent account?</p>
+
+        <div class="modal-buttons">
+            <button id="cancelLogout" class="cancel-btn">
+                Cancel
+            </button>
+
+            <button id="confirmLogout" class="confirm-btn">
+                Log Out
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script src="class-schedule.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance History | OMSU</title>
+
+    <link rel="stylesheet" href="attendance.css">
+    <script src="attendance.js" defer></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <a href="dash.html">
+                <img src="photo/logo.png" alt="OMSU Logo" class="school-logo">
+            </a>
+
+            <div>
+                <h2>OMSU</h2>
+                <small>Student Safety & Access Control</small>
+            </div>
+        </div>
+
+        <!-- STUDENT PROFILE -->
+        <div class="profile">
+            <div class="avatar">MA</div>
+            <div>
+                <strong>Maria A. Santos</strong>
+                <small>BSIT 1D · 2024-00102</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="parentdashboarad.html">▦ &nbsp; Overview</a>
+            <a href="scanner.html">▧ &nbsp; QR Attendance</a>
+            <a href="faceverification.html">◎ &nbsp; Face Verification</a>
+            <a href="attendancesum.html" class="active">▤ &nbsp; Attendance History</a>
+            <a href="classsche.html">♧ &nbsp; Campus Status</a>
+            <a href="classsche.html">▣ &nbsp; Class Schedule</a>
+            <a href="recentact.html">◷ &nbsp; Recent Activity</a>
+            <a href="notif.html">♧ &nbsp; Notifications</a>
+            <a href="mess.html">▤ &nbsp; Messages</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <small>◉ Prototype session</small>
+
+            <a href="login.html" id="logoutButton">
+                ⇥ &nbsp; Log out
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <span>Student Portal / Attendance History</span>
+
+            <div class="user-info">
+                <a href="notifications.html" aria-label="Notifications">♧</a>
+                <div class="small-avatar">M</div>
+                <strong>Maria A. Santos</strong>
+            </div>
+        </header>
+
+        <section class="content">
+
+            <div class="heading-row">
+                <div>
+                    <p class="eyebrow">QR ATTENDANCE</p>
+                    <h1>Attendance History</h1>
+                    <p class="subtitle">
+                        Review your time-in and subject-specific attendance records.
+                    </p>
+                </div>
+
+                <a href="dash.html" class="dashboard-link">
+                    ← Dashboard
+                </a>
+            </div>
+
+            <!-- TOOLBAR -->
+            <div class="toolbar">
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search subject or instructor..."
+                >
+
+                <select id="statusFilter">
+                    <option value="all">All Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Late">Late</option>
+                    <option value="Absent">Absent</option>
+                </select>
+
+                <button type="button" id="exportButton" class="export-button">
+                    ↓ &nbsp; Export history
+                </button>
+
+            </div>
+
+            <!-- SUMMARY -->
+            <div class="summary">
+
+                <div class="summary-card">
+                    <span>Total Records</span>
+                    <strong id="totalRecords">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Present</span>
+                    <strong id="presentCount">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Late</span>
+                    <strong id="lateCount">0</strong>
+                </div>
+
+                <div class="summary-card">
+                    <span>Absent</span>
+                    <strong id="absentCount">0</strong>
+                </div>
+
+            </div>
+
+            <!-- ATTENDANCE TABLE -->
+            <section class="table-card">
+
+                <div class="table-heading">
+                    <h2>Attendance Records</h2>
+
+                    <button type="button"
+                            id="resetFilterButton"
+                            class="reset-button">
+                        Reset filters
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Instructor</th>
+                                <th>Scheduled Start</th>
+                                <th>Time-In</th>
+                                <th>Time-Out</th>
+                                <th>Status</th>
+                                <th>Record</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="attendanceTableBody"></tbody>
+
+                    </table>
+                </div>
+
+                <p id="emptyMessage" class="empty-message" hidden>
+                    No attendance records found.
+                </p>
+
+                <div class="table-footer">
+                    <span id="recordCount">Showing 0 records</span>
+                </div>
+
+            </section>
+
+            <div id="toast" class="toast" role="status"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- RECORD DETAILS MODAL -->
+<div class="modal" id="recordModal">
+
+    <div class="modal-content">
+
+        <button type="button"
+                class="close-button"
+                id="closeModalButton">
+            ×
+        </button>
+
+        <p class="eyebrow">ATTENDANCE DETAILS</p>
+
+        <h2>Record Information</h2>
+
+        <div id="recordDetails"></div>
+
+        <button type="button"
+                id="modalCloseButton"
+                class="modal-action">
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+</body>
+</html>

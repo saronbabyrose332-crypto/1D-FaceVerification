@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMSU Student Portal</title>
+    <link rel="stylesheet" href="logout.css">
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="brand">
+        <div class="logo">O</div>
+        <div>
+            <h2>OMSU</h2>
+            <p>Student Safety &amp; Access Control</p>
+        </div>
+    </div>
+
+    <div class="profile">
+        <div class="avatar">MA</div>
+        <div>
+            <h3>Maria A. Santos</h3>
+            <p>BSIT ID - 2024-00162</p>
+        </div>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+
+    <nav class="menu">
+        <a href="dashboard.html">⌂ <span>Overview</span></a>
+        <a href="qr-attendance.html">▦ <span>QR Attendance</span></a>
+        <a href="nverified.html">◉ <span>Face Verification</span></a>
+        <a href="attendancehistory.html">▤ <span>Attendance History</span></a>
+        <a href="campusstatus.html">⌖ <span>Campus Status</span></a>
+        <a href="classschedule.html">▣ <span>Class Schedule</span></a>
+        <a href="recentact.html">◷ <span>Recent Activity</span></a>
+        <a href="notifications.html">♧ <span>Notifications</span></a>
+        <a href="messages.html">▤ <span>Messages</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+
+        <div class="prototype">
+            <span>♧</span>
+            <div>
+                <strong>Prototype version</strong>
+                <p>Sample data for demonstration only</p>
+            </div>
+        </div>
+
+        <button type="button" class="logout-button" id="logoutBtn">
+            <span>⇥</span>
+            <span>Log out</span>
+        </button>
+
+    </div>
+
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <p>Student Portal / Overview</p>
+    </header>
+
+    <section class="content">
+        <h1>Welcome back, Maria!</h1>
+        <p>Welcome to your OMSU Student Portal.</p>
+    </section>
+
+</main>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+
+    <div class="logout-modal">
+
+        <div class="modal-heading">
+            <h2>Log out of this portal?</h2>
+
+            <button type="button" id="closeLogoutModal">
+                Close
+            </button>
+        </div>
+
+        <p class="description">
+            Your preview conversation changes will reset when you leave this portal.
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button" id="stayLoggedIn" class="stay-button">
+                Stay here
+            </button>
+
+            <button type="button" id="confirmLogout" class="confirm-button">
+                Confirm log out
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="logout.js"></script>
+
+</body>
+</html>

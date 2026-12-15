@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMSU Admin Dashboard</title>
+    <link rel="stylesheet" href="admindashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <img src="photo/logo.png" alt="OMSU Logo">
+            <div>
+                <h3>OMSU</h3>
+                <small>Student Safety & Access Control</small>
+            </div>
+        </div>
+
+        <div class="sidebar-label">MAIN MENU</div>
+        <nav>
+            <a href="#" class="nav-link active" data-page="dashboard"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+            <a href="#" class="nav-link" data-page="messages"><i class="fa-solid fa-inbox"></i> Requests & Messages <span class="nav-count" id="messageCount">0</span></a>
+            <a href="#" class="nav-link" data-page="approvals"><i class="fa-solid fa-user-check"></i> Registration Approvals</a>
+            <a href="#" class="nav-link" data-page="accounts"><i class="fa-solid fa-users"></i> Account Management</a>
+            <a href="#" class="nav-link" data-page="students"><i class="fa-solid fa-graduation-cap"></i> Student Records</a>
+            <a href="#" class="nav-link" data-page="attendance"><i class="fa-solid fa-calendar-check"></i> Attendance Records</a>
+            <a href="#" class="nav-link" data-page="verification"><i class="fa-solid fa-face-smile"></i> Face Verification</a>
+            <a href="#" class="nav-link" data-page="access"><i class="fa-solid fa-door-open"></i> Campus Access Logs</a>
+            <a href="#" class="nav-link" data-page="reports"><i class="fa-solid fa-chart-column"></i> Reports</a>
+            <a href="#" class="nav-link" data-page="notifications"><i class="fa-solid fa-bell"></i> Notifications</a>
+        </nav>
+
+        <div class="sidebar-label">ACCOUNT</div>
+        <nav>
+            <a href="#" class="nav-link" data-page="profile"><i class="fa-solid fa-user"></i> Admin Profile</a>
+            <a href="#" class="nav-link" data-page="settings"><i class="fa-solid fa-gear"></i> Portal Settings</a>
+            <a href="#" class="nav-link logout-link" id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </nav>
+
+        <div class="sidebar-footer">Occidental Mindoro State University</div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="menu-button" id="menuButton"><i class="fa-solid fa-bars"></i></button>
+            <div class="breadcrumb">OMSU / <strong id="pageTitle">Dashboard</strong></div>
+            <div class="top-actions">
+                <button class="icon-button" data-page="notifications">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="top-notification" id="notificationCount">0</span>
+                </button>
+                <div class="admin-mini">
+                    <div class="avatar">A</div>
+                    <div><strong id="topAdminName">Administrator</strong><small>System Admin</small></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <!-- DASHBOARD -->
+            <section class="page-section active" id="page-dashboard">
+                <div class="welcome-banner">
+                    <div>
+                        <span>ADMINISTRATOR PANEL</span>
+                        <h1>Welcome, Administrator!</h1>
+                        <p>Manage student accounts, attendance, campus access, and portal activities.</p>
+                    </div>
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon blue"><i class="fa-solid fa-users"></i></div><div><p>Total Accounts</p><h2 id="statAccounts">0</h2></div></div>
+                    <div class="stat-card"><div class="stat-icon yellow"><i class="fa-solid fa-user-clock"></i></div><div><p>Pending Requests</p><h2 id="statPending">0</h2></div></div>
+                    <div class="stat-card"><div class="stat-icon green"><i class="fa-solid fa-user-check"></i></div><div><p>Approved Students</p><h2 id="statStudents">0</h2></div></div>
+                    <div class="stat-card"><div class="stat-icon purple"><i class="fa-solid fa-calendar-check"></i></div><div><p>Attendance Records</p><h2 id="statAttendance">0</h2></div></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading"><div><h2>Recent Attendance</h2><p>Latest student time-in and time-out records</p></div><button class="btn btn-outline" data-page="attendance">View All</button></div>
+                    <div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Campus</th><th>Date</th><th>Time</th><th>Type</th></tr></thead><tbody id="recentAttendance"></tbody></table></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading"><div><h2>Recent Login Activities</h2><p>Portal login history</p></div></div>
+                    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Role</th><th>Login Date</th><th>Login Time</th><th>Status</th></tr></thead><tbody id="recentLogins"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- MESSAGES -->
+            <section class="page-section" id="page-messages">
+                <div class="section-heading"><div><h1>Requests & Messages</h1><p>Receive and respond to messages from portal users.</p></div></div>
+                <div class="panel">
+                    <div class="filter-row">
+                        <select id="messageRoleFilter"><option value="">All Sender Roles</option><option>Parent/Guardian</option><option>Instructor</option><option>Student</option></select>
+                        <select id="messageStatusFilter"><option value="">All Status</option><option>Pending</option><option>Replied</option></select>
+                    </div>
+                    <div class="table-wrap"><table><thead><tr><th>Sender</th><th>Role</th><th>Subject</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="messagesTable"></tbody></table></div>
+                </div>
+                <div class="panel" id="conversationPanel" hidden>
+                    <div class="panel-heading"><div><h2 id="conversationTitle">Conversation</h2><p id="conversationSender"></p></div><button class="btn btn-outline" id="closeConversation">Close</button></div>
+                    <div class="conversation" id="conversationBody"></div>
+                    <form id="replyForm">
+                        <textarea id="replyText" placeholder="Write your reply..." required></textarea>
+                        <button class="btn btn-primary" type="submit"><i class="fa-solid fa-paper-plane"></i> Send Reply</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- APPROVALS -->
+            <section class="page-section" id="page-approvals">
+                <div class="section-heading"><div><h1>Registration Approvals</h1><p>Review and approve student registration requests.</p></div></div>
+                <div class="panel">
+                    <div class="table-wrap"><table><thead><tr><th>Student Name</th><th>Student ID</th><th>Campus</th><th>Course</th><th>Section</th><th>Date Submitted</th><th>Action</th></tr></thead><tbody id="approvalsTable"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- ACCOUNTS -->
+            <section class="page-section" id="page-accounts">
+                <div class="section-heading"><div><h1>Account Management</h1><p>Manage portal users and account access.</p></div><button class="btn btn-primary" id="addAccountButton"><i class="fa-solid fa-plus"></i> Add Account</button></div>
+                <div class="panel">
+                    <div class="filter-row"><input type="search" id="accountSearch" placeholder="Search name or ID..."><select id="accountRoleFilter"><option value="">All Roles</option><option>Student</option><option>Parent/Guardian</option><option>Instructor</option><option>Administrator</option></select></div>
+                    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Account ID</th><th>Role</th><th>Campus</th><th>Status</th><th>Actions</th></tr></thead><tbody id="accountsTable"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- STUDENTS -->
+            <section class="page-section" id="page-students">
+                <div class="section-heading"><div><h1>Student Records</h1><p>Manage college student information by campus, course, year, and section.</p></div></div>
+                <div class="panel">
+                    <div class="filter-row">
+                        <input type="search" id="studentSearch" placeholder="Search student name or ID...">
+                        <select id="studentCampusFilter"><option value="">All Campuses</option><option>Mamburao</option><option>San Jose</option><option>Sablayan</option></select>
+                        <select id="studentCourseFilter"><option value="">All Courses</option></select>
+                        <select id="studentYearFilter"><option value="">All Year Levels</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select>
+                        <select id="studentSectionFilter"><option value="">All Sections</option></select>
+                        <select id="studentSexFilter"><option value="">All Sex</option><option>Male</option><option>Female</option></select>
+                    </div>
+                    <div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Full Name</th><th>Campus</th><th>Course</th><th>Year</th><th>Section</th><th>Sex</th><th>Status</th></tr></thead><tbody id="studentsTable"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- ATTENDANCE -->
+            <section class="page-section" id="page-attendance">
+                <div class="section-heading"><div><h1>Attendance Records</h1><p>View student attendance and time-in/time-out history.</p></div><button class="btn btn-primary" id="exportAttendance">Export CSV</button></div>
+                <div class="panel">
+                    <div class="filter-row"><input type="search" id="attendanceSearch" placeholder="Search student..."><select id="attendanceTypeFilter"><option value="">All Types</option><option>IN</option><option>OUT</option></select><input type="date" id="attendanceDateFilter"></div>
+                    <div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Campus</th><th>Date</th><th>Time</th><th>Type</th><th>Location</th></tr></thead><tbody id="attendanceTable"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- FACE VERIFICATION -->
+            <section class="page-section" id="page-verification">
+                <div class="section-heading"><div><h1>Face Verification Records</h1><p>Review successful and failed face verification attempts.</p></div></div>
+                <div class="panel"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Date</th><th>Time</th><th>Gate</th><th>Result</th></tr></thead><tbody id="verificationTable"></tbody></table></div></div>
+            </section>
+
+            <!-- ACCESS LOGS -->
+            <section class="page-section" id="page-access">
+                <div class="section-heading"><div><h1>Campus Access Logs</h1><p>Monitor recorded student entry and exit activities.</p></div></div>
+                <div class="panel"><div class="table-wrap"><table><thead><tr><th>Name</th><th>Student ID</th><th>Campus</th><th>Gate</th><th>Activity</th><th>Date & Time</th><th>Location</th></tr></thead><tbody id="accessTable"></tbody></table></div></div>
+            </section>
+
+            <!-- REPORTS -->
+            <section class="page-section" id="page-reports">
+                <div class="section-heading"><div><h1>Reports</h1><p>Generate and export portal records.</p></div></div>
+                <div class="panel">
+                    <h2>Attendance Report</h2>
+                    <div class="filter-row"><input type="date" id="reportStart"><input type="date" id="reportEnd"><button class="btn btn-primary" id="generateReport">Generate Report</button><button class="btn btn-outline" id="exportReport">Export CSV</button></div>
+                    <div class="stats-grid report-stats"><div class="stat-card"><div><p>Total Records</p><h2 id="reportTotal">0</h2></div></div><div class="stat-card"><div><p>Time In</p><h2 id="reportIn">0</h2></div></div><div class="stat-card"><div><p>Time Out</p><h2 id="reportOut">0</h2></div></div></div>
+                    <div class="table-wrap"><table><thead><tr><th>Student</th><th>Student ID</th><th>Date</th><th>Time</th><th>Type</th></tr></thead><tbody id="reportTable"></tbody></table></div>
+                </div>
+            </section>
+
+            <!-- NOTIFICATIONS -->
+            <section class="page-section" id="page-notifications">
+                <div class="section-heading"><div><h1>Admin Notifications</h1><p>System alerts and portal activities.</p></div><button class="btn btn-outline" id="markAllRead">Mark All as Read</button></div>
+                <div class="notification-list" id="notificationList"></div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="page-section" id="page-profile">
+                <div class="section-heading"><div><h1>Admin Profile</h1><p>Manage your administrator information.</p></div></div>
+                <div class="panel form-panel">
+                    <form id="profileForm">
+                        <label>Full Name</label><input id="adminName" required>
+                        <label>Email Address</label><input type="email" id="adminEmail">
+                        <label>Contact Number</label><input id="adminPhone">
+                        <button class="btn btn-primary" type="submit">Save Profile</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SETTINGS -->
+            <section class="page-section" id="page-settings">
+                <div class="section-heading"><div><h1>Portal Settings</h1><p>Manage portal configuration and administrator password.</p></div></div>
+                <div class="panel form-panel">
+                    <h2>Portal Configuration</h2>
+                    <form id="settingsForm">
+                        <label>Portal Name</label><input id="portalName" value="OMSU Student Safety & Access Control">
+                        <label>Default Campus</label><select id="defaultCampus"><option>Mamburao</option><option>San Jose</option><option>Sablayan</option></select>
+                        <button class="btn btn-primary" type="submit">Save Settings</button>
+                    </form>
+                </div>
+                <div class="panel form-panel">
+                    <h2>Change Password</h2>
+                    <form id="passwordForm">
+                        <label>Current Password</label><input type="password" id="currentPassword" required>
+                        <label>New Password</label><input type="password" id="newPassword" minlength="8" required>
+                        <label>Confirm New Password</label><input type="password" id="confirmPassword" required>
+                        <button class="btn btn-primary" type="submit">Update Password</button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+</div>
+
+<!-- ACCOUNT MODAL -->
+<div class="modal" id="accountModal">
+    <div class="modal-box">
+        <div class="modal-heading"><h2 id="accountModalTitle">Add Account</h2><button class="close-modal" data-close="accountModal">&times;</button></div>
+        <form id="accountForm">
+            <input type="hidden" id="editAccountId">
+            <label>Full Name</label><input id="accountName" required>
+            <label>Account ID</label><input id="accountId" required>
+            <label>Role</label><select id="accountRole" required><option>Student</option><option>Parent/Guardian</option><option>Instructor</option><option>Administrator</option></select>
+            <label>Campus</label><select id="accountCampus" class="campus-course" required><option value="">Select Campus</option><option>Mamburao</option><option>San Jose</option><option>Sablayan</option></select>
+            <label>Course</label><select id="accountCourse" required><option value="">Select Campus First</option></select>
+            <label>Year Level</label><select id="accountYear"><option value="">Select Year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option></select>
+            <label>Section</label><input id="accountSection" placeholder="Example: BSIT 1D">
+            <label>Sex</label><select id="accountSex"><option value="">Select</option><option>Male</option><option>Female</option></select>
+            <div class="modal-actions"><button type="button" class="btn btn-outline" data-close="accountModal">Cancel</button><button class="btn btn-primary" type="submit">Save Account</button></div>
+        </form>
+    </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal" id="confirmModal">
+    <div class="modal-box small-modal">
+        <div class="modal-heading"><h2>Confirm Action</h2><button class="close-modal" data-close="confirmModal">&times;</button></div>
+        <p id="confirmMessage">Are you sure?</p>
+        <div class="modal-actions"><button class="btn btn-outline" data-close="confirmModal">Cancel</button><button class="btn btn-danger" id="confirmAction">Confirm</button></div>
+    </div>
+</div>
+
+<!-- LOGOUT MODAL -->
+<div class="modal" id="logoutModal">
+    <div class="modal-box small-modal">
+        <div class="modal-heading"><h2>Logout</h2><button class="close-modal" data-close="logoutModal">&times;</button></div>
+        <p>Are you sure you want to logout?</p>
+        <div class="modal-actions"><button class="btn btn-outline" data-close="logoutModal">Cancel</button><button class="btn btn-danger" id="confirmLogout">Logout</button></div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script src="admindashboard.js"></script>
+</body>
+</html>

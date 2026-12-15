@@ -1,0 +1,660 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #f1f4fc;
+    color: #172b46;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    min-width: 245px;
+    background: #071b38;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 0 9px;
+}
+
+/* BRAND */
+.brand {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px;
+    border-bottom: 1px solid #20334e;
+}
+
+.brand img {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: white;
+}
+
+.brand h2 {
+    font-size: 14px;
+    letter-spacing: .3px;
+}
+
+.brand p {
+    font-size: 7px;
+    color: #bdc9d9;
+    margin-top: 2px;
+}
+
+/* SIDEBAR PROFILE */
+.sidebar-profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    background: #142d4e;
+    border: 1px solid #263e5c;
+    border-radius: 7px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    border-radius: 50%;
+    background: #f5ca27;
+    color: #102747;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.student-info h3 {
+    font-size: 10px;
+    color: white;
+    margin-bottom: 4px;
+}
+
+.student-info p {
+    font-size: 7px;
+    color: #a9bad0;
+}
+
+/* MENU */
+.menu-title {
+    font-size: 7px;
+    font-weight: bold;
+    color: #8498b3;
+    padding: 0 9px;
+    margin-bottom: 10px;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nav-link {
+    min-height: 30px;
+    padding: 8px 9px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #c0ccdc;
+    border-radius: 5px;
+    font-size: 9px;
+    transition: .2s;
+}
+
+.nav-icon {
+    width: 12px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.nav-link:hover {
+    background: #17375e;
+    color: white;
+}
+
+.nav-link.active {
+    background: #2164d5;
+    color: white;
+    font-weight: bold;
+}
+
+.active-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #f4cb36;
+    margin-left: auto;
+}
+
+/* SIDEBAR BOTTOM */
+.sidebar-bottom {
+    margin-top: auto;
+    border-top: 1px solid #20334e;
+    padding: 13px 4px 8px;
+}
+
+.prototype-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px;
+    margin-bottom: 8px;
+}
+
+.shield-icon {
+    font-size: 14px;
+    color: #7eb6a7;
+}
+
+.prototype-info h4 {
+    font-size: 8px;
+    color: #d5e0ee;
+    margin-bottom: 3px;
+}
+
+.prototype-info p {
+    font-size: 6px;
+    color: #8498b3;
+}
+
+.logout-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    color: #c5d1e0;
+    padding: 8px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 10px;
+    border-radius: 5px;
+}
+
+.logout-btn:hover {
+    background: #17375e;
+    color: white;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TOPBAR */
+.topbar {
+    height: 46px;
+    background: white;
+    border-bottom: 1px solid #e8edf4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 8px;
+    color: #7d8796;
+}
+
+.breadcrumb strong {
+    font-weight: normal;
+    color: #303b4b;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.bell-button {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: #6b7280;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.bell-button:hover {
+    color: #2164d5;
+}
+
+.bell-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #e9b91f;
+    border-radius: 50%;
+    right: 3px;
+    top: 3px;
+}
+
+.top-profile {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.top-avatar {
+    width: 22px;
+    height: 22px;
+    background: #f5ca27;
+    color: #18324e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.top-profile-info h3 {
+    font-size: 8px;
+    color: #26364a;
+}
+
+.top-profile-info p {
+    font-size: 6px;
+    color: #8b96a5;
+    margin-top: 3px;
+}
+
+/* PAGE CONTENT */
+.page-content {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 25px 35px;
+}
+
+.page-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 23px;
+}
+
+.sample-badge {
+    display: inline-block;
+    background: #fff0c4;
+    color: #775813;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 8px;
+    font-weight: bold;
+}
+
+.dashboard-link {
+    text-decoration: none;
+    color: #27374a;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.dashboard-link:hover {
+    color: #2164d5;
+}
+
+/* HEADING */
+.page-heading {
+    margin-bottom: 17px;
+}
+
+.eyebrow {
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #234d84;
+    margin-bottom: 8px;
+}
+
+.page-heading h1 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    color: #142b47;
+    margin-bottom: 7px;
+}
+
+.subtitle {
+    font-size: 9px;
+    color: #8993a1;
+}
+
+/* NOTIFICATION CARD */
+.notification-list {
+    width: 100%;
+}
+
+.notification-card {
+    background: white;
+    border: 1px solid #e9edf3;
+    border-radius: 10px;
+    padding: 13px;
+    box-shadow: 0 4px 12px rgba(20, 43, 71, .04);
+}
+
+.notification-button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 175px;
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #dce2e9;
+    border-radius: 6px;
+    color: #40536a;
+    font-size: 10px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.notification-button:hover {
+    background: #f3f7fd;
+    border-color: #2164d5;
+    color: #2164d5;
+}
+
+.notification-icon {
+    font-size: 13px;
+    color: #49688e;
+}
+
+.notification-title {
+    white-space: nowrap;
+}
+
+.arrow {
+    font-size: 18px;
+    margin-left: auto;
+}
+
+/* MODALS */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(5, 20, 40, .45);
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    background: white;
+    width: 100%;
+    max-width: 390px;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+}
+
+.modal-content h2 {
+    color: #172e4b;
+    font-size: 18px;
+    margin: 15px 0 10px;
+}
+
+.modal-content > p {
+    color: #7e8b9b;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.close-button {
+    position: absolute;
+    right: 13px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    color: #738093;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.announcement-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    margin: 10px 0 15px;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 10px;
+    color: #8591a0;
+}
+
+.primary-button,
+.secondary-button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.primary-button {
+    background: #2164d5;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #174fae;
+}
+
+.secondary-button {
+    background: #edf1f6;
+    color: #4e5d70;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+/* PROFILE MODAL */
+.profile-large-avatar {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #f5ca27;
+    color: #18324e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.profile-subtitle {
+    font-size: 11px;
+    color: #8793a2;
+}
+
+.profile-details {
+    margin: 18px 0;
+    border-top: 1px solid #edf0f5;
+}
+
+.profile-details div {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 10px;
+}
+
+.profile-details span {
+    color: #8793a2;
+}
+
+.profile-details strong {
+    color: #2c405b;
+}
+
+/* BELL NOTIFICATION */
+.bell-notification {
+    display: flex;
+    gap: 12px;
+    background: #f4f7fc;
+    padding: 13px;
+    border-radius: 7px;
+    margin: 18px 0;
+}
+
+.bell-notification strong {
+    font-size: 11px;
+    color: #263b57;
+}
+
+.bell-notification p {
+    font-size: 10px;
+    color: #8591a0;
+    margin-top: 5px;
+}
+
+/* TOAST */
+.toast {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #102b50;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-size: 11px;
+    z-index: 200;
+    box-shadow: 0 4px 15px rgba(0,0,0,.15);
+}
+
+.toast.show {
+    display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar-bottom {
+        margin-top: 15px;
+    }
+
+    .page-content {
+        padding: 20px 15px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    } 
+
+
+/* OMSU LOGO */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.school-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.brand h2 {
+    margin: 0;
+}
+
+.brand p {
+    font-size: 9px;
+    color: #bdc9dc;
+    margin-top: 3px;
+}
+
+
+/* OMSU LOGO */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.school-logo {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 2px;
+    flex-shrink: 0;
+}
+
+.brand h2 {
+    margin: 0;
+}
+
+.brand p {
+    font-size: 9px;
+    color: #bdc9dc;
+    margin-top: 3px;
+}
+
+
+}

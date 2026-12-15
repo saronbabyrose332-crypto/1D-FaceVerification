@@ -1,0 +1,718 @@
+
+/* =====================================
+   GENERAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #172b48;
+    background: #f5f8fc;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.navbar {
+    height: 95px;
+    width: 100%;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff;
+    position: relative;
+    z-index: 20;
+
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.brand-text h2 {
+    color: #123b75;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.brand-text p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 3px;
+}
+
+.login-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 22px;
+
+    color: #123b75;
+    font-size: 17px;
+    font-weight: 700;
+
+    border: 2px solid #dbe5f2;
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.login-link:hover {
+    background: #123b75;
+    color: white;
+}
+
+.login-link span {
+    font-size: 22px;
+}
+
+
+/* =====================================
+   HERO SECTION
+===================================== */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+}
+
+/* BACKGROUND IMAGE */
+
+.hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+/* OVERLAY */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(5, 24, 52, 0.48);
+
+    z-index: 1;
+}
+
+/* TEXT CONTAINER */
+
+.hero-content {
+    position: absolute;
+    inset: 0;
+
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 0 7%;
+
+    color: white;
+    text-align: left;
+}
+
+/* UNIVERSITY LABEL */
+
+.university-label {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    color: white;
+
+    margin-bottom: 25px;
+}
+
+.yellow-line {
+    display: inline-block;
+
+    width: 45px;
+    height: 5px;
+
+    background: #f5c542;
+    border-radius: 5px;
+}
+
+/* MAIN HEADING */
+
+.hero-content h1 {
+    font-size: 65px;
+    line-height: 1.2;
+    font-weight: 900;
+
+    color: white;
+
+    margin-bottom: 25px;
+}
+
+.hero-content h1 span {
+    color: #f5c542;
+}
+
+/* DESCRIPTION */
+
+.hero-description {
+    max-width: 750px;
+
+    font-size: 20px;
+    line-height: 1.7;
+
+    color: white;
+
+    margin-bottom: 30px;
+}
+
+/* SELECT PORTAL BUTTON */
+
+.select-portal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    padding: 18px 30px;
+
+    background: #f5c542;
+    color: #172b48;
+
+    font-size: 18px;
+    font-weight: 800;
+
+    border-radius: 8px;
+
+    transition: 0.3s;
+}
+
+.select-portal:hover {
+    background: #ffd966;
+    transform: translateY(-3px);
+}
+
+.select-portal span {
+    font-size: 22px;
+}
+
+
+/* =====================================
+   CAMPUS LABEL
+===================================== */
+
+.campus-label {
+    position: absolute;
+
+    z-index: 10;
+
+    bottom: 30px;
+    right: 7%;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 15px 20px;
+
+    background: rgba(5, 24, 52, 0.85);
+    color: white;
+
+    border-radius: 10px;
+}
+
+.campus-icon {
+    font-size: 30px;
+    color: #f5c542;
+}
+
+.campus-label h4 {
+    font-size: 18px;
+    color: white;
+}
+
+.campus-label p {
+    font-size: 14px;
+    color: white;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   PORTAL SECTION
+===================================== */
+
+.portal-section {
+    width: 100%;
+    padding: 75px 7%;
+
+    background: #f5f8fc;
+}
+
+.portal-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* PORTAL HEADING */
+
+.portal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    margin-bottom: 40px;
+}
+
+.section-label {
+    display: inline-block;
+
+    color: #2563a6;
+
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.heading-text h2 {
+    font-size: 42px;
+    font-weight: 900;
+    color: #123b75;
+
+    margin-bottom: 12px;
+}
+
+.heading-text p {
+    font-size: 18px;
+    color: #64748b;
+}
+
+
+/* SAMPLE DATA */
+
+.sample-data {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 20px 25px;
+
+    background: white;
+    border: 1px solid #dbe5f2;
+    border-radius: 12px;
+}
+
+.sample-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e6f7ed;
+    color: #15803d;
+
+    font-size: 24px;
+    font-weight: 900;
+
+    border-radius: 50%;
+}
+
+.sample-data h4 {
+    font-size: 17px;
+    color: #123b75;
+}
+
+.sample-data p {
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   ROLE CARDS
+===================================== */
+
+.role-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.role-card {
+    min-height: 300px;
+
+    padding: 30px;
+
+    background: white;
+    border: 1px solid #e1e8f0;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    box-shadow: 0 5px 20px rgba(18, 59, 117, 0.05);
+
+    transition: 0.3s;
+}
+
+.role-card:hover {
+    transform: translateY(-8px);
+
+    border-color: #b8cce6;
+
+    box-shadow: 0 15px 35px rgba(18, 59, 117, 0.12);
+}
+
+/* ICONS */
+
+.role-icon {
+    width: 65px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.student-icon {
+    background: #e5efff;
+    color: #2563eb;
+}
+
+.parent-icon {
+    background: #e7f8ef;
+    color: #16a34a;
+}
+
+.teacher-icon {
+    background: #f2eaff;
+    color: #7c3aed;
+}
+
+.admin-icon {
+    background: #fff3df;
+    color: #d97706;
+}
+
+/* CARD TEXT */
+
+.role-card h3 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #123b75;
+
+    margin-bottom: 15px;
+}
+
+.role-card p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #64748b;
+
+    margin-bottom: 25px;
+}
+
+/* CONTINUE BUTTON */
+
+.continue-button {
+    width: 100%;
+
+    margin-top: auto;
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #123b75;
+    color: white;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 17px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.continue-button:hover {
+    background: #1d5ca8;
+    transform: translateY(-2px);
+}
+
+.continue-button span {
+    font-size: 22px;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.footer {
+    width: 100%;
+
+    padding: 35px 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    background: white;
+
+    border-top: 1px solid #e1e8f0;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.footer-brand img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.footer-brand h3 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #123b75;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.copyright {
+    font-size: 14px;
+    color: #64748b;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-links a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #123b75;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 1200px) {
+
+    .role-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 55px;
+    }
+
+    .portal-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: auto;
+        min-height: 80px;
+        padding: 15px 5%;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-text h2 {
+        font-size: 22px;
+    }
+
+    .brand-text p {
+        font-size: 11px;
+    }
+
+    .login-link {
+        padding: 10px 13px;
+        font-size: 14px;
+    }
+
+    .hero {
+        height: 600px;
+    }
+
+    .hero-content {
+        padding: 0 25px;
+    }
+
+    .university-label {
+        font-size: 13px;
+        letter-spacing: 1px;
+        gap: 8px;
+    }
+
+    .yellow-line {
+        width: 20px;
+        height: 3px;
+    }
+
+    .hero-content h1 {
+        font-size: 38px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .select-portal {
+        font-size: 16px;
+        padding: 15px 22px;
+    }
+
+    .campus-label {
+        right: 20px;
+        bottom: 20px;
+        padding: 10px 15px;
+    }
+
+    .campus-label h4 {
+        font-size: 15px;
+    }
+
+    .campus-label p {
+        font-size: 12px;
+    }
+
+    .portal-section {
+        padding: 50px 5%;
+    }
+
+    .heading-text h2 {
+        font-size: 32px;
+    }
+
+    .heading-text p {
+        font-size: 15px;
+    }
+
+    .sample-data {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .role-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .role-card {
+        min-height: 260px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 30px 5%;
+    }
+
+    .footer-brand {
+        justify-content: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .brand-text p {
+        max-width: 150px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .university-label {
+        font-size: 11px;
+    }
+}

@@ -4,7 +4,7 @@
 document.addEventListener("DOMContentLoaded", function () {
 
     // ==========================================
-    // 1. GET HTML ELEMENTS
+    // 1. HTML ELEMENTS
     // ==========================================
 
     const video = document.getElementById("cameraVideo");
@@ -13,35 +13,20 @@ document.addEventListener("DOMContentLoaded", function () {
         willReadFrequently: true
     });
 
-    const cameraContainer =
-        document.getElementById("cameraContainer");
+    const cameraContainer = document.getElementById("cameraContainer");
+    const cameraStatus = document.getElementById("cameraStatus");
 
-    const cameraStatus =
-        document.getElementById("cameraStatus");
+    const startButton = document.getElementById("startCameraButton");
+    const switchButton = document.getElementById("switchCameraButton");
+    const stopButton = document.getElementById("stopCameraButton");
 
-    const startButton =
-        document.getElementById("startCameraButton");
+    const timeInButton = document.getElementById("timeInButton");
+    const timeOutButton = document.getElementById("timeOutButton");
 
-    const switchButton =
-        document.getElementById("switchCameraButton");
+    const imageButton = document.getElementById("imageScanButton");
+    const imageInput = document.getElementById("qrImageInput");
 
-    const stopButton =
-        document.getElementById("stopCameraButton");
-
-    const timeInButton =
-        document.getElementById("timeInButton");
-
-    const timeOutButton =
-        document.getElementById("timeOutButton");
-
-    const imageButton =
-        document.getElementById("imageScanButton");
-
-    const imageInput =
-        document.getElementById("qrImageInput");
-
-    const scanResult =
-        document.getElementById("scanResult");
+    const scanResult = document.getElementById("scanResult");
 
     const confirmationText =
         document.getElementById("confirmationText");
@@ -52,23 +37,18 @@ document.addEventListener("DOMContentLoaded", function () {
     const cameraSelectionText =
         document.getElementById("cameraSelectionText");
 
-    const historyTable =
-        document.getElementById("historyTable");
-
-    const emptyHistory =
-        document.getElementById("emptyHistory");
-
+    const historyTable = document.getElementById("historyTable");
+    const emptyHistory = document.getElementById("emptyHistory");
     const clearHistoryButton =
         document.getElementById("clearHistoryButton");
 
+    const notificationButton =
+        document.getElementById("notificationButton");
+
 
     // ==========================================
-    // 2. STUDENT INFORMATION
+    // 2. DEMO STUDENT INFORMATION
     // ==========================================
-
-    // Demo student information.
-    // Replace with the authenticated student
-    // details after backend integration.
 
     const currentStudent = {
         name: "Maria A. Santos",
@@ -77,17 +57,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
     // ==========================================
-    // 3. SCANNER VARIABLES
+    // 3. VARIABLES
     // ==========================================
 
     let cameraStream = null;
-
     let scanning = false;
-
     let animationId = null;
-
     let processingQR = false;
-
     let switchingCamera = false;
 
     let attendanceMode = "Time In";
@@ -96,7 +72,6 @@ document.addEventListener("DOMContentLoaded", function () {
     // user = Front Camera
 
     let currentFacingMode = "environment";
-
 
     const STORAGE_KEY = "omsuQrHistory_v1";
 
@@ -108,73 +83,60 @@ document.addEventListener("DOMContentLoaded", function () {
     let history = [];
 
     try {
-
-        const savedHistory =
-            localStorage.getItem(STORAGE_KEY);
+        const savedHistory = localStorage.getItem(STORAGE_KEY);
 
         if (savedHistory) {
+            const parsedHistory = JSON.parse(savedHistory);
 
-            const parsed = JSON.parse(savedHistory);
-
-            if (Array.isArray(parsed)) {
-                history = parsed;
+            if (Array.isArray(parsedHistory)) {
+                history = parsedHistory;
             }
-
         }
-
     } catch (error) {
-
         console.error("History loading error:", error);
-
     }
 
 
     // ==========================================
-    // 5. CAMERA LABELS
+    // 5. MESSAGE DISPLAY
+    // ==========================================
+
+    function setMessage(message, type = "") {
+
+        scanResult.textContent = message;
+        scanResult.className = "scan-result";
+
+        if (type) {
+            scanResult.classList.add(type);
+        }
+    }
+
+
+    // ==========================================
+    // 6. UPDATE CAMERA LABELS
     // ==========================================
 
     function updateCameraLabels() {
 
         if (currentFacingMode === "environment") {
 
-            switchButton.textContent =
-                "↻ Use front camera";
+            switchButton.textContent = "↻ Use front camera";
 
             cameraSelectionText.textContent =
                 "Selected camera: Back Camera";
 
         } else {
 
-            switchButton.textContent =
-                "↻ Use back camera";
+            switchButton.textContent = "↻ Use back camera";
 
             cameraSelectionText.textContent =
                 "Selected camera: Front Camera";
-
         }
 
         cameraContainer.classList.toggle(
             "front-camera",
             currentFacingMode === "user"
         );
-
-    }
-
-
-    // ==========================================
-    // 6. MESSAGE DISPLAY
-    // ==========================================
-
-    function setMessage(message, type = "") {
-
-        scanResult.textContent = message;
-
-        scanResult.className = "scan-result";
-
-        if (type) {
-            scanResult.classList.add(type);
-        }
-
     }
 
 
@@ -196,29 +158,19 @@ document.addEventListener("DOMContentLoaded", function () {
             mode === "Time Out"
         );
 
-
         confirmationText.textContent =
             `Selected ${mode}. Scan your instructor's QR code.`;
 
         confirmationResult.textContent = "";
-
-        confirmationResult.className =
-            "confirmation-result";
-
+        confirmationResult.className = "confirmation-result";
     }
 
-
     timeInButton.addEventListener("click", function () {
-
         setAttendanceMode("Time In");
-
     });
 
-
     timeOutButton.addEventListener("click", function () {
-
         setAttendanceMode("Time Out");
-
     });
 
 
@@ -233,101 +185,66 @@ document.addEventListener("DOMContentLoaded", function () {
             height: { ideal: 720 }
         };
 
-
-        // FIRST: REQUEST SELECTED CAMERA
-        // FRONT OR BACK
-
         try {
 
             return await navigator.mediaDevices.getUserMedia({
-
                 audio: false,
-
                 video: {
                     ...cameraDimensions,
-
                     facingMode: {
                         exact: currentFacingMode
                     }
-
                 }
-
             });
 
         } catch (exactError) {
 
-            // DO NOT RETRY IF PERMISSION WAS DENIED
-            // OR THE CAMERA IS ALREADY IN USE.
-
-            const blockingErrors = [
-                "NotAllowedError",
-                "NotReadableError",
-                "AbortError",
-                "SecurityError"
-            ];
-
-            if (blockingErrors.includes(exactError.name)) {
+            if (
+                exactError.name === "NotAllowedError" ||
+                exactError.name === "NotReadableError" ||
+                exactError.name === "SecurityError"
+            ) {
                 throw exactError;
             }
 
             console.warn(
-                "Exact camera unavailable. Trying fallback.",
+                "Exact camera unavailable. Trying ideal camera.",
                 exactError
             );
-
         }
-
-
-        // SECOND: TRY IDEAL CAMERA MODE
 
         try {
 
             return await navigator.mediaDevices.getUserMedia({
-
                 audio: false,
-
                 video: {
                     ...cameraDimensions,
-
                     facingMode: {
                         ideal: currentFacingMode
                     }
-
                 }
-
             });
 
         } catch (idealError) {
 
-            const blockingErrors = [
-                "NotAllowedError",
-                "NotReadableError",
-                "AbortError",
-                "SecurityError"
-            ];
-
-            if (blockingErrors.includes(idealError.name)) {
+            if (
+                idealError.name === "NotAllowedError" ||
+                idealError.name === "NotReadableError" ||
+                idealError.name === "SecurityError"
+            ) {
                 throw idealError;
             }
 
             console.warn(
-                "Preferred camera unavailable. Trying default camera.",
+                "Preferred camera unavailable. Using default camera.",
                 idealError
             );
-
         }
 
-
-        // THIRD: DEFAULT CAMERA FALLBACK
-
         return await navigator.mediaDevices.getUserMedia({
-
             audio: false,
-
             video: true
-
         });
-
     }
 
 
@@ -337,23 +254,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function startCamera() {
 
-        if (scanning) return;
-
-        // CHECK QR LIBRARY
+        if (scanning || switchingCamera) {
+            return;
+        }
 
         if (typeof window.jsQR !== "function") {
 
             setMessage(
-                "QR decoder is unavailable. Check your internet connection.",
+                "QR decoder unavailable. Check your internet connection.",
                 "error"
             );
 
             return;
-
         }
-
-
-        // CHECK SECURE CONTEXT
 
         const isLocalhost =
             location.hostname === "localhost" ||
@@ -367,11 +280,7 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             return;
-
         }
-
-
-        // CHECK CAMERA SUPPORT
 
         if (
             !navigator.mediaDevices ||
@@ -384,120 +293,74 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             return;
-
         }
 
-
         startButton.disabled = true;
-
         startButton.textContent = "Opening camera...";
 
         setMessage("Requesting camera permission...");
 
-
         try {
 
-            // REQUEST CAMERA
-
             cameraStream = await requestCameraStream();
-
-
-            // CONNECT VIDEO STREAM
 
             video.srcObject = cameraStream;
 
             await video.play();
 
-
-            // ACTIVATE CAMERA
-
             scanning = true;
-
             processingQR = false;
 
             cameraContainer.classList.add("scanning");
 
-
-            // UPDATE BUTTONS
-
             startButton.disabled = true;
-
             startButton.textContent = "Camera running";
 
             switchButton.disabled = false;
-
             stopButton.disabled = false;
 
-
             updateCameraLabels();
-
 
             cameraStatus.textContent =
                 currentFacingMode === "user"
                     ? "Front camera active"
                     : "Back camera active";
 
-
             setMessage(
                 "Camera started. Point it at your instructor's QR code."
             );
 
-
-            // START QR READING
-
             scanQRCode();
-
 
         } catch (error) {
 
             console.error("Camera error:", error);
 
-
             let message = "Unable to start the camera.";
 
             if (error.name === "NotAllowedError") {
-
                 message =
-                    "Camera access denied. Allow camera permission in your browser settings.";
-
+                    "Camera access denied. Allow camera permission in browser settings.";
             } else if (error.name === "NotFoundError") {
-
-                message =
-                    "No camera detected on this device.";
-
+                message = "No camera detected on this device.";
             } else if (error.name === "NotReadableError") {
-
                 message =
-                    "Camera is being used by another application. Close other camera apps.";
-
+                    "Camera is being used by another application.";
             } else if (error.name === "OverconstrainedError") {
-
                 message =
                     "Selected camera is unavailable on this device.";
-
             } else if (error.name === "SecurityError") {
-
                 message =
                     "Camera access requires HTTPS or localhost.";
-
             }
 
             setMessage(message, "error");
 
             stopCamera();
-
         }
-
     }
 
-
-    // START BUTTON EVENT
-
-    startButton.addEventListener("click", function () {
-
-        startCamera();
-
-    });
+    startButton.addEventListener("click", startCamera);
 
 
     // ==========================================
@@ -507,69 +370,42 @@ document.addEventListener("DOMContentLoaded", function () {
     function stopCamera() {
 
         scanning = false;
-
         processingQR = false;
-
-
-        // CANCEL QR ANIMATION
 
         if (animationId !== null) {
 
             cancelAnimationFrame(animationId);
-
             animationId = null;
-
         }
-
-
-        // STOP ALL VIDEO TRACKS
 
         if (cameraStream) {
 
             cameraStream.getTracks().forEach(function (track) {
-
                 track.stop();
-
             });
 
             cameraStream = null;
-
         }
 
-
-        // RESET VIDEO
-
         video.pause();
-
         video.srcObject = null;
 
         cameraContainer.classList.remove("scanning");
 
-
-        // RESET CONTROLS
-
         startButton.disabled = false;
-
-        startButton.textContent =
-            "▣ Start camera scanner";
+        startButton.textContent = "▣ Start camera scanner";
 
         switchButton.disabled = false;
-
         stopButton.disabled = true;
 
-
-        cameraStatus.textContent =
-            "Camera is currently off.";
-
+        cameraStatus.textContent = "Camera is currently off.";
     }
-
 
     stopButton.addEventListener("click", function () {
 
         stopCamera();
 
         setMessage("Camera scanner stopped.");
-
     });
 
 
@@ -579,14 +415,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
     async function switchCamera() {
 
-        if (switchingCamera) return;
+        if (switchingCamera) {
+            return;
+        }
 
         switchingCamera = true;
-
         switchButton.disabled = true;
 
-
-        // REMEMBER CURRENT DEVICE
+        const wasScanning = scanning;
 
         const oldTrack =
             cameraStream?.getVideoTracks()[0];
@@ -594,23 +430,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const oldDeviceId =
             oldTrack?.getSettings().deviceId || null;
 
-
-        const wasScanning = scanning;
-
-
-        // CHANGE PREFERRED CAMERA
-
         currentFacingMode =
             currentFacingMode === "environment"
                 ? "user"
                 : "environment";
 
-
         updateCameraLabels();
-
-
-        // IF CAMERA IS OFF,
-        // JUST CHANGE THE SELECTED CAMERA.
 
         if (!wasScanning) {
 
@@ -621,87 +446,100 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             switchButton.disabled = false;
-
             switchingCamera = false;
 
             return;
-
         }
-
-
-        // STOP CURRENT CAMERA
 
         stopCamera();
 
-
         setMessage("Switching camera. Please wait...");
 
+        try {
 
-        // START SELECTED CAMERA
+            cameraStream = await requestCameraStream();
 
-        await startCamera();
+            video.srcObject = cameraStream;
 
+            await video.play();
 
-        // CHECK IF A DIFFERENT CAMERA WAS OPENED
+            scanning = true;
+            processingQR = false;
 
-        const newTrack =
-            cameraStream?.getVideoTracks()[0];
+            cameraContainer.classList.add("scanning");
 
-        const newDeviceId =
-            newTrack?.getSettings().deviceId || null;
+            startButton.disabled = true;
+            startButton.textContent = "Camera running";
 
+            switchButton.disabled = false;
+            stopButton.disabled = false;
 
-        if (
-            scanning &&
-            oldDeviceId &&
-            newDeviceId &&
-            oldDeviceId === newDeviceId
-        ) {
+            cameraStatus.textContent =
+                currentFacingMode === "user"
+                    ? "Front camera active"
+                    : "Back camera active";
+
+            updateCameraLabels();
+
+            const newTrack =
+                cameraStream?.getVideoTracks()[0];
+
+            const newDeviceId =
+                newTrack?.getSettings().deviceId || null;
+
+            if (
+                oldDeviceId &&
+                newDeviceId &&
+                oldDeviceId === newDeviceId
+            ) {
+
+                setMessage(
+                    "Only one camera is available. The same camera remains active.",
+                    "error"
+                );
+
+            } else {
+
+                setMessage(
+                    currentFacingMode === "user"
+                        ? "Front camera is now active."
+                        : "Back camera is now active.",
+                    "success"
+                );
+            }
+
+            scanQRCode();
+
+        } catch (error) {
+
+            console.error("Camera switching error:", error);
 
             setMessage(
-                "Only one available camera was detected, so the same camera remains active.",
+                "Unable to switch camera. Try starting the camera again.",
                 "error"
             );
 
-        } else if (scanning) {
+            stopCamera();
 
-            setMessage(
-                currentFacingMode === "user"
-                    ? "Front camera is now active."
-                    : "Back camera is now active.",
-                "success"
-            );
+        } finally {
 
+            switchingCamera = false;
+            switchButton.disabled = false;
         }
-
-
-        switchButton.disabled = false;
-
-        switchingCamera = false;
-
     }
-
-
-    // SWITCH BUTTON EVENT
 
     switchButton.addEventListener("click", switchCamera);
 
 
-    // INITIAL CAMERA LABEL
-
-    updateCameraLabels();
-
-    switchButton.disabled = false;
-
-
     // ==========================================
-    // 12. READ QR FROM LIVE CAMERA
+    // 12. LIVE QR SCANNING
     // ==========================================
 
     function scanQRCode() {
 
-        if (!scanning) return;
-
+        if (!scanning) {
+            return;
+        }
 
         if (
             video.readyState === video.HAVE_ENOUGH_DATA &&
@@ -709,11 +547,7 @@ document.addEventListener("DOMContentLoaded", function () {
         ) {
 
             canvas.width = video.videoWidth;
-
             canvas.height = video.videoHeight;
-
-
-            // COPY LIVE CAMERA FRAME
 
             ctx.drawImage(
                 video,
@@ -723,7 +557,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 canvas.height
             );
 
-
             const imageData = ctx.getImageData(
                 0,
                 0,
@@ -731,25 +564,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 canvas.height
             );
 
-
-            // DECODE QR
-
             try {
 
                 const code = window.jsQR(
-
                     imageData.data,
-
                     imageData.width,
-
                     imageData.height,
-
                     {
                         inversionAttempts: "attemptBoth"
                     }
-
                 );
-
 
                 if (
                     code &&
@@ -762,67 +586,46 @@ document.addEventListener("DOMContentLoaded", function () {
                     handleQRCode(code.data);
 
                     return;
-
                 }
 
             } catch (error) {
 
                 console.error("QR scan error:", error);
-
             }
-
         }
-
-
-        // CONTINUE SCANNING
 
         if (scanning) {
-
-            animationId =
-                requestAnimationFrame(scanQRCode);
-
+            animationId = requestAnimationFrame(scanQRCode);
         }
-
     }
 
 
     // ==========================================
-    // 13. PROCESS SCANNED QR
+    // 13. PROCESS QR CODE
     // ==========================================
 
     function handleQRCode(qrValue) {
 
         const qrContent = String(qrValue).trim();
 
-
         if (!qrContent) {
 
             processingQR = false;
 
             return;
-
         }
-
-
-        // STOP CAMERA AFTER DETECTION
 
         stopCamera();
 
-
         const now = new Date();
 
-        const date =
-            now.toLocaleDateString("en-PH");
+        const date = now.toLocaleDateString("en-PH");
 
-        const time =
-            now.toLocaleTimeString("en-PH", {
-                hour: "2-digit",
-                minute: "2-digit",
-                second: "2-digit"
-            });
-
-
-        // CHECK DUPLICATE ATTENDANCE
+        const time = now.toLocaleTimeString("en-PH", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
 
         const alreadyScanned = history.some(function (record) {
 
@@ -831,9 +634,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 record.date === date &&
                 record.mode === attendanceMode
             );
-
         });
-
 
         if (alreadyScanned) {
 
@@ -852,37 +653,21 @@ document.addEventListener("DOMContentLoaded", function () {
                 "confirmation-result error";
 
             return;
-
         }
-
-
-        // CREATE RECORD
 
         const newRecord = {
 
             student: currentStudent.name,
-
             studentId: currentStudent.studentId,
-
             mode: attendanceMode,
-
             date: date,
-
             time: time,
-
             qrContent: qrContent,
-
             result: "Scanned",
-
             timestamp: now.getTime()
-
         };
 
-
         history.unshift(newRecord);
-
-
-        // SAVE HISTORY
 
         try {
 
@@ -898,27 +683,19 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Attendance saving error:", error);
 
             setMessage(
-                "QR detected, but the browser could not save attendance.",
+                "QR detected, but attendance could not be saved.",
                 "error"
             );
 
             return;
-
         }
 
-
-        // UPDATE HISTORY TABLE
-
         renderHistory();
-
-
-        // SHOW RESULT
 
         setMessage(
             `${attendanceMode} scan recorded. QR code detected successfully.`,
             "success"
         );
-
 
         confirmationText.textContent =
             `${attendanceMode} recorded for ${currentStudent.name}.`;
@@ -929,9 +706,7 @@ document.addEventListener("DOMContentLoaded", function () {
         confirmationResult.className =
             "confirmation-result success";
 
-
         console.log("QR content:", qrContent);
-
     }
 
 
@@ -940,18 +715,16 @@ document.addEventListener("DOMContentLoaded", function () {
     // ==========================================
 
     imageButton.addEventListener("click", function () {
-
         imageInput.click();
-
     });
-
 
     imageInput.addEventListener("change", function () {
 
         const file = imageInput.files[0];
 
-        if (!file) return;
-
+        if (!file) {
+            return;
+        }
 
         if (!file.type.startsWith("image/")) {
 
@@ -963,38 +736,29 @@ document.addEventListener("DOMContentLoaded", function () {
             imageInput.value = "";
 
             return;
-
         }
-
 
         if (typeof window.jsQR !== "function") {
 
             setMessage(
-                "QR decoder is unavailable. Check your connection.",
+                "QR decoder unavailable. Check your connection.",
                 "error"
             );
 
             imageInput.value = "";
 
             return;
-
         }
 
-
-        const imageURL =
-            URL.createObjectURL(file);
-
+        const imageURL = URL.createObjectURL(file);
         const image = new Image();
-
 
         image.onload = function () {
 
             try {
 
                 canvas.width = image.naturalWidth;
-
                 canvas.height = image.naturalHeight;
-
 
                 ctx.drawImage(
                     image,
@@ -1004,7 +768,6 @@ document.addEventListener("DOMContentLoaded", function () {
                     canvas.height
                 );
 
-
                 const imageData = ctx.getImageData(
                     0,
                     0,
@@ -1012,21 +775,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     canvas.height
                 );
 
-
                 const code = window.jsQR(
-
                     imageData.data,
-
                     imageData.width,
-
                     imageData.height,
-
                     {
                         inversionAttempts: "attemptBoth"
                     }
-
                 );
-
 
                 if (code && code.data) {
 
@@ -1038,7 +794,6 @@ document.addEventListener("DOMContentLoaded", function () {
                         "No QR code found in this image.",
                         "error"
                     );
-
                 }
 
             } catch (error) {
@@ -1053,59 +808,43 @@ document.addEventListener("DOMContentLoaded", function () {
             } finally {
 
                 URL.revokeObjectURL(imageURL);
-
                 imageInput.value = "";
-
             }
-
         };
-
 
         image.onerror = function () {
 
             URL.revokeObjectURL(imageURL);
-
             imageInput.value = "";
 
             setMessage(
                 "Unable to open the selected image.",
                 "error"
             );
-
         };
 
-
         image.src = imageURL;
-
     });
 
 
     // ==========================================
-    // 15. DISPLAY ATTENDANCE HISTORY
+    // 15. ATTENDANCE HISTORY
     // ==========================================
 
     function renderHistory() {
 
         historyTable.innerHTML = "";
 
-
         history.forEach(function (record) {
 
             const row = document.createElement("tr");
 
-
             const values = [
-
                 record.date,
-
                 record.time,
-
                 record.studentId,
-
                 record.mode
-
             ];
-
 
             values.forEach(function (value) {
 
@@ -1114,35 +853,25 @@ document.addEventListener("DOMContentLoaded", function () {
                 cell.textContent = value || "—";
 
                 row.appendChild(cell);
-
             });
-
-
-            // QR RESULT BADGE
 
             const resultCell = document.createElement("td");
 
             const badge = document.createElement("span");
 
             badge.className = "result-badge";
-
             badge.textContent = "✓ Scanned";
 
             resultCell.appendChild(badge);
-
             row.appendChild(resultCell);
 
-
             historyTable.appendChild(row);
-
         });
-
 
         emptyHistory.style.display =
             history.length === 0
                 ? "block"
                 : "none";
-
     }
 
 
@@ -1156,16 +885,22 @@ document.addEventListener("DOMContentLoaded", function () {
             "Are you sure you want to clear the demo attendance history?"
         );
 
-        if (!confirmed) return;
-
+        if (!confirmed) {
+            return;
+        }
 
         history = [];
 
-        localStorage.removeItem(STORAGE_KEY);
+        try {
 
+            localStorage.removeItem(STORAGE_KEY);
+
+        } catch (error) {
+
+            console.error("History clearing error:", error);
+        }
 
         renderHistory();
-
 
         setMessage("Demo attendance history cleared.");
 
@@ -1173,7 +908,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Attendance history has been cleared.";
 
         confirmationResult.textContent = "";
-
+        confirmationResult.className = "confirmation-result";
     });
 
 
@@ -1181,27 +916,35 @@ document.addEventListener("DOMContentLoaded", function () {
     // 17. NOTIFICATIONS
     // ==========================================
 
-    document
-        .getElementById("notificationButton")
-        .addEventListener("click", function () {
+    if (notificationButton) {
+
+        notificationButton.addEventListener("click", function () {
 
             alert("No new notifications.");
-
         });
+    }
 
 
     // ==========================================
     // 18. INITIALIZE
     // ==========================================
 
+    updateCameraLabels();
+
     renderHistory();
 
     setAttendanceMode("Time In");
 
+    switchButton.disabled = false;
+    stopButton.disabled = true;
 
-    // STOP CAMERA WHEN LEAVING PAGE
 
-    window.addEventListener("pagehide", stopCamera);
+    // ==========================================
+    // 19. STOP CAMERA WHEN LEAVING PAGE
+    // ==========================================
 
-    
+    window.addEventListener("pagehide", function () {
+        stopCamera();
+    });
+
 });
