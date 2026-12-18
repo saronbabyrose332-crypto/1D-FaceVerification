@@ -3,128 +3,326 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
 }
 
 body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #071e3b, #164b83);
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f1f5fb;
+    color: #172b48;
+}
+
+a {
+    text-decoration: none;
 }
 
 .login-page {
     min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
+    display: grid;
+    grid-template-columns: 52% 48%;
     position: relative;
 }
 
-.back-home {
-    position: absolute;
-    top: 25px;
-    left: 7%;
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
+/* LEFT SIDE */
+.left-panel {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 8%;
+    overflow: hidden;
+    background: #123b75;
 }
 
+.left-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.left-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(5, 24, 52, .88),
+        rgba(18, 59, 117, .72)
+    );
+}
+
+.back-home,
+.back-link {
+    position: absolute;
+    top: 35px;
+    left: 8%;
+    z-index: 5;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.back-home:hover,
+.back-link:hover {
+    color: #f5c542;
+}
+
+.school-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+    color: white;
+}
+
+.brand {
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.school-logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+}
+
+.university-name {
+    color: #f5c542;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.school-content h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.system-description {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+    color: rgba(255,255,255,.92);
+}
+
+.campus-location {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* RIGHT SIDE */
+.right-panel {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 7%;
+    background: #f1f5fb;
+}
+
+/* LOGIN CARD */
 .login-card {
     width: 100%;
-    max-width: 430px;
+    max-width: 500px;
+    padding: 42px;
     background: white;
-    padding: 35px;
-    border-radius: 15px;
-    box-shadow: 0 15px 40px #0004;
+    border: 1px solid #e0e8f3;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(18, 59, 117, .10);
 }
 
 .logo {
     width: 65px;
     height: 65px;
-    background: #092c55;
-    color: #f5c542;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    font-weight: bold;
-    margin: auto auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    background: #e8f0ff;
+    color: #1557b0;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: 900;
 }
 
-h1 {
-    color: #092c55;
-    text-align: center;
+.login-card h1 {
+    font-size: 36px;
+    color: #123b75;
+    font-weight: 900;
+    margin-bottom: 10px;
 }
 
 .subtitle {
-    text-align: center;
-    color: #8290a2;
-    font-size: 13px;
-    margin: 10px 0 25px;
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 28px;
 }
 
-label {
+/* FORM */
+#loginForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#loginForm label {
     display: block;
-    margin: 16px 0 7px;
-    font-size: 13px;
-    font-weight: bold;
-    color: #24364b;
+    font-size: 14px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 9px;
 }
 
-input, select {
+#loginForm input,
+#loginForm select {
     width: 100%;
-    padding: 13px;
-    border: 1px solid #d1d9e2;
-    border-radius: 7px;
+    height: 54px;
+    padding: 0 15px;
+    margin-bottom: 20px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
     outline: none;
+    background: white;
+    color: #172b48;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .3s;
 }
 
-input:focus, select:focus {
-    border-color: #15518d;
+#loginForm input:focus,
+#loginForm select:focus {
+    border-color: #2563a6;
+    box-shadow: 0 0 0 4px rgba(37, 99, 166, .10);
 }
 
-button {
+#loginForm input::placeholder {
+    color: #94a3b8;
+}
+
+/* INSTRUCTOR FIELD */
+.hidden {
+    display: none !important;
+}
+
+#instructorField {
     width: 100%;
-    padding: 14px;
-    margin-top: 25px;
-    background: #0b315d;
+}
+
+/* LOGIN BUTTON */
+.login-button {
+    width: 100%;
+    height: 56px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #1557b0;
     color: white;
     border: none;
-    border-radius: 7px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
     cursor: pointer;
-    font-weight: bold;
+    transition: .3s;
 }
 
-button:hover {
-    background: #174d85;
+.login-button:hover {
+    background: #123b75;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(18, 59, 117, .18);
 }
 
-#registerArea {
-    text-align: center;
-    margin-top: 25px;
-    font-size: 13px;
-}
-
-#registerArea a {
-    display: inline-block;
-    margin-top: 9px;
-    color: #15518d;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.hidden {
-    display: none;
-}
-
+/* MESSAGE */
 #message {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* REGISTER */
+.register-area {
+    margin-top: 25px;
     text-align: center;
-    color: #b42318;
-    margin-top: 15px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.register-area a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #2563a6;
+    font-weight: 700;
+}
+
+.register-area a:hover {
+    text-decoration: underline;
+}
+
+.bottom-links {
+    margin-top: 22px;
+    text-align: center;
+    color: #94a3b8;
     font-size: 13px;
 }
 
-@media(max-width: 480px) {
+.bottom-links a {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.bottom-links a:hover {
+    color: #1557b0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+
+    .left-panel {
+        min-height: 380px;
+    }
+
+    .right-panel {
+        min-height: auto;
+        padding: 45px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .left-panel {
+        min-height: 330px;
+        padding: 70px 7%;
+    }
+
+    .school-logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .university-name {
+        font-size: 12px;
+    }
+
+    .school-content h1 {
+        font-size: 32px;
+    }
+
+    .system-description {
+        font-size: 14px;
+    }
+
     .login-card {
-        padding: 25px 20px;
+        padding: 28px 22px;
+    }
+
+    .login-card h1 {
+        font-size: 29px;
     }
 }
